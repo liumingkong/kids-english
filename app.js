@@ -61,25 +61,31 @@ function showCard(index,autoplay=false){cardIndex=index;const w=lesson.words[ind
 function startCards(){openActivity('cards');showCard(0);}
 $('#start').onclick=startCards;$('#flashcards').onclick=startCards;$('#close-dialog').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{stopSound();mode='';});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('keydown',e=>{if(mode!=='cards'||e.target.tagName==='BUTTON')return;if(e.key==='ArrowRight'&&cardIndex<7){stopSound();showCard(cardIndex+1);}if(e.key==='ArrowLeft'&&cardIndex>0){stopSound();showCard(cardIndex-1);}});
 function shuffled(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-let gameQueue=[],gameIndex=0,advanceTimer=null;
+let gameQueue=[],gameIndex=0,advanceTimer=null,questionRun=0;
 function cancelAdvance(){clearTimeout(advanceTimer);advanceTimer=null;}
-dialog.addEventListener('close',cancelAdvance);
+dialog.addEventListener('close',()=>{cancelAdvance();questionRun++;});
 function startGame(){openActivity('game');gameQueue=shuffled(lesson.words);gameIndex=0;showQuestion();}
 function showQuestion(){
   cancelAdvance();stopSound();
+  const thisQuestion=++questionRun;
   const answer=gameQueue[gameIndex],options=shuffled([answer,...shuffled(lesson.words.filter(w=>w!==answer)).slice(0,3)]);
   let solved=false;
-  $('#dialog-label').textContent=`玩一玩 · 已找到 ${gameIndex} / ${gameQueue.length} 位朋友`;
-  $('#activity-content').innerHTML=`<div class="game-body"><h2 id="dialog-title" tabindex="-1">小耳朵，听一听是谁？</h2><button class="button primary" id="listen-question">再听三遍 <span>◖))</span></button><div class="game-options">${options.map(w=>`<button class="game-option" style="--card:${w.color}" data-choice="${w.word}" aria-label="${w.cn}">${animal(w.word)}</button>`).join('')}</div><p class="game-feedback" aria-live="polite">英文名字会读三遍，听一听，选一选。</p></div>`;
+  $('#dialog-label').textContent=`玩一玩 · 第 ${gameIndex+1} / ${gameQueue.length} 题`;
+  dialog.dataset.question=String(gameIndex+1);
+  $('#activity-content').innerHTML=`<div class="game-body"><h2 id="dialog-title" tabindex="-1">小耳朵，听一听是谁？</h2><button class="button primary" id="listen-question">再听三遍 <span>◖))</span></button><div class="game-options">${options.map(w=>`<button class="game-option" style="--card:${w.color}" data-choice="${w.word}" aria-label="${w.cn}">${animal(w.word)}</button>`).join('')}</div><p class="game-feedback" aria-live="polite">英文名字读三遍，听到就可以选，不用等读完。</p></div>`;
+  dialog.scrollTop=0;
   $('#dialog-title').focus({preventScroll:true});
   $('#listen-question').onclick=()=>{if(!solved)speak(answer.word,false,3);};
   document.querySelectorAll('[data-choice]').forEach(btn=>btn.onclick=()=>{
-    if(solved)return;
+    if(solved||thisQuestion!==questionRun||!dialog.open||mode!=='game')return;
+    // Answer immediately, including while the three-repeat clip is playing.
+    stopSound();
+    btn.blur();
     if(btn.dataset.choice!==answer.word){
-      $('.game-feedback').textContent='这位朋友也很可爱，再听一听，慢慢找。';
+      $('.game-feedback').textContent='再试一次，慢慢找。也可以点“再听三遍”。';
       return;
     }
-    solved=true;stopSound();
+    solved=true;
     btn.classList.add('correct');
     $('#dialog-title').textContent='✓ 找对啦！';
     $('#dialog-title').classList.add('success-heading');
@@ -91,7 +97,7 @@ function showQuestion(){
     document.querySelectorAll('[data-choice]').forEach(option=>{option.disabled=true;});
     advanceTimer=setTimeout(()=>{
       advanceTimer=null;
-      if(!dialog.open||mode!=='game')return;
+      if(!dialog.open||mode!=='game'||thisQuestion!==questionRun)return;
       gameIndex++;
       if(gameIndex<gameQueue.length)showQuestion();else finishGame();
     },1500);
