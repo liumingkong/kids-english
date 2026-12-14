@@ -3,14 +3,14 @@ const courseList = document.querySelector('#course-list');
 const searchInput = document.querySelector('#course-search');
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const normalize = value => String(value).toLowerCase().replace(/[.\/\-年]/g,' ').replace(/[月日]/g,' ').replace(/\s+/g,' ').trim();
-const searchText = course => normalize([course.date,course.code,course.title,course.theme,course.song,...course.words,...course.activities].join(' '));
+const searchText = course => normalize([course.date,course.code,course.title,course.theme,course.question||'',course.song,...course.words,...course.activities].join(' '));
 function courseProgress(course) {
   try {
     const saved=JSON.parse(localStorage.getItem(course.id));
     if(saved?.complete)return '<span class="progress completed">✿ 已收获小红花</span>';
-    const words=new Set(course.words.map(word=>word.split(' ')[0]));
+    const words=new Set(course.wordKeys||course.words.map(word=>word.split(' ')[0]));
     const heard=Array.isArray(saved?.heard)?new Set(saved.heard.filter(word=>words.has(word))).size:0;
-    if(heard)return `<span class="progress">已听 ${heard} / ${course.words.length} 个单词</span>`;
+    if(heard)return `<span class="progress">已听 ${heard} / ${course.words.length} ${course.practiceUnit||'个单词'}</span>`;
   } catch {}
   return '<span class="progress">等待一次小探险</span>';
 }
@@ -27,7 +27,7 @@ function renderCatalog() {
   const matches=catalogCourses.filter(course=>terms.every(term=>searchText(course).includes(term)));
   document.querySelector('#clear-search').hidden=!searchInput.value;
   document.querySelector('#course-count').textContent=catalogCourses.length;
-  document.querySelector('#search-summary').textContent=query?`找到 ${matches.length} 节相关课程`:`共 ${catalogCourses.length} 节课程 · 认一认、玩一玩、唱一唱`;
+  document.querySelector('#search-summary').textContent=query?`找到 ${matches.length} 节相关课程`:`共 ${catalogCourses.length} 节课程 · 认一认、说一说、玩一玩、唱一唱`;
   document.querySelector('#empty-state').hidden=matches.length>0;
   let month='';
   courseList.innerHTML=matches.map(course=>{

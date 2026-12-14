@@ -1,4 +1,8 @@
 const lesson=window.LESSON;
+const isSentenceLesson=lesson.type==='sentences';
+const practiceText=w=>isSentenceLesson?w.sentence:w.word;
+const practiceTranslation=w=>isSentenceLesson?w.sentenceCn:w.cn;
+document.body.classList.toggle('sentence-lesson',isSentenceLesson);
 const $=s=>document.querySelector(s);
 const ink='#3b4934';
 const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -54,13 +58,21 @@ function speak(word,mark=true,repetitions=1){
     toast(repetitions===3?'声音没有自动播放，点“再听三遍”即可重试。':'声音暂时没有播放，请点卡片再试一次。');
   });
 }
-$('#animal-grid').innerHTML=lesson.words.map(w=>`<button class="animal-card" data-word="${w.word}" aria-label="播放 ${w.word}，${escapeText(w.cn)}"><div class="animal-picture" style="background:${w.color}">${wordArt(w)}<span class="heard-badge" aria-label="已听">✓</span></div><div class="animal-info"><span class="animal-name">${w.word}<span class="animal-cn">${escapeText(w.cn)}</span></span><span class="sound-circle" aria-hidden="true">◖))</span></div></button>`).join('');
+$('#animal-grid').innerHTML=lesson.words.map(w=>`<button class="animal-card" data-word="${w.word}" aria-label="播放 ${escapeText(practiceText(w))}，${escapeText(practiceTranslation(w))}"><div class="animal-picture" style="background:${w.color}">${wordArt(w)}<span class="heard-badge" aria-label="已听">✓</span></div><div class="animal-info"><span class="animal-name">${escapeText(practiceText(w))}<span class="animal-cn">${escapeText(practiceTranslation(w))}</span></span><span class="sound-circle" aria-hidden="true">◖))</span></div></button>`).join('');
 document.querySelectorAll('.animal-card').forEach(el=>el.addEventListener('click',()=>speak(el.dataset.word)));
 $('#toggle-cn').addEventListener('click',()=>{const hidden=$('#animal-grid').classList.toggle('hide-chinese');$('#toggle-cn').textContent=hidden?'显示中文':'藏起中文';$('#toggle-cn').setAttribute('aria-pressed',hidden);});
+if(isSentenceLesson){
+  $('#listen-prompt').onclick=()=>{
+    stopSound();$('#lesson-video')?.pause();
+    const run=soundRun;wordPlayer.src=lesson.conversation.audio;playing=wordPlayer;
+    wordPlayer.onended=()=>{if(run===soundRun)playing=null;};
+    wordPlayer.play().catch(error=>{if(run===soundRun&&error.name!=='AbortError')toast('请再点一次“听问句”。');});
+  };
+}
 buildScene();updateProgress();
 const dialog=$('#activity-dialog');let cardIndex=0;let mode='';
 function openActivity(type){stopSound();$('#lesson-video')?.pause();mode=type;if(!dialog.open)dialog.showModal();}
-function showCard(index,autoplay=false){cardIndex=index;const w=lesson.words[index];$('#dialog-label').textContent='认一认 · 大卡片跟读';$('#activity-content').innerHTML=`<div class="flash-body"><div class="flash-art" style="background:${w.color}">${wordArt(w)}</div><h2 id="dialog-title">${w.word}</h2><p class="translation">${escapeText(w.cn)}</p><button class="button primary" id="listen-card">听一听，再跟读 <span>◖))</span></button><p class="flash-action">${escapeText(w.action)}</p><div class="flash-navigation"><button class="small-button" id="prev-card" ${index===0?'disabled':''}>上一个</button><span class="flash-count">${index+1} / ${lesson.words.length}</span><button class="small-button" id="next-card">${index===lesson.words.length-1?'完成跟读':'下一个'}</button></div></div>`;$('#listen-card').onclick=()=>speak(w.word);$('#prev-card').onclick=()=>{stopSound();showCard(index-1);};$('#next-card').onclick=()=>{stopSound();if(index===lesson.words.length-1){dialog.close();toast('和动物朋友打过招呼啦，去听音找朋友吧！');}else showCard(index+1);};if(autoplay)speak(w.word);}
+function showCard(index,autoplay=false){cardIndex=index;const w=lesson.words[index];$('#dialog-label').textContent=(isSentenceLesson?'说一说':'认一认')+' · 大卡片跟读';$('#activity-content').innerHTML=`<div class="flash-body"><div class="flash-art" style="background:${w.color}">${wordArt(w)}</div><h2 id="dialog-title">${escapeText(practiceText(w))}</h2><p class="translation">${escapeText(practiceTranslation(w))}</p><button class="button primary" id="listen-card">听一听，再跟读 <span>◖))</span></button><p class="flash-action">${escapeText(w.action)}</p><div class="flash-navigation"><button class="small-button" id="prev-card" ${index===0?'disabled':''}>上一个</button><span class="flash-count">${index+1} / ${lesson.words.length}</span><button class="small-button" id="next-card">${index===lesson.words.length-1?'完成跟读':'下一个'}</button></div></div>`;$('#listen-card').onclick=()=>speak(w.word);$('#prev-card').onclick=()=>{stopSound();showCard(index-1);};$('#next-card').onclick=()=>{stopSound();if(index===lesson.words.length-1){dialog.close();toast('和动物朋友打过招呼啦，去听音找朋友吧！');}else showCard(index+1);};if(autoplay)speak(w.word);}
 function startCards(){openActivity('cards');showCard(0);}
 $('#start').onclick=startCards;$('#flashcards').onclick=startCards;$('#close-dialog').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{stopSound();mode='';});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('keydown',e=>{if(mode!=='cards'||e.target.tagName==='BUTTON')return;if(e.key==='ArrowRight'&&cardIndex<lesson.words.length-1){stopSound();showCard(cardIndex+1);}if(e.key==='ArrowLeft'&&cardIndex>0){stopSound();showCard(cardIndex-1);}});
 function shuffled(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -75,7 +87,7 @@ function showQuestion(){
   let solved=false;
   $('#dialog-label').textContent=`玩一玩 · 第 ${gameIndex+1} / ${gameQueue.length} 题`;
   dialog.dataset.question=String(gameIndex+1);
-  $('#activity-content').innerHTML=`<div class="game-body"><h2 id="dialog-title" tabindex="-1">小耳朵，听一听是谁？</h2><button class="button primary" id="listen-question">再听三遍 <span>◖))</span></button><div class="game-options">${options.map(w=>`<button class="game-option" style="--card:${w.color}" data-choice="${w.word}" aria-label="${escapeText(w.cn)}">${wordArt(w)}</button>`).join('')}</div><p class="game-feedback" aria-live="polite">英文名字读三遍，听到就可以选，不用等读完。</p></div>`;
+  $('#activity-content').innerHTML=`<div class="game-body"><h2 id="dialog-title" tabindex="-1">${isSentenceLesson?'听一听，喜欢谁？':'小耳朵，听一听是谁？'}</h2><button class="button primary" id="listen-question">再听三遍 <span>◖))</span></button><div class="game-options">${options.map(w=>`<button class="game-option" style="--card:${w.color}" data-choice="${w.word}" aria-label="${escapeText(w.cn)}">${wordArt(w)}</button>`).join('')}</div><p class="game-feedback" aria-live="polite">${isSentenceLesson?'英文句子':'英文名字'}读三遍，听到就可以选，不用等读完。</p></div>`;
   dialog.scrollTop=0;
   $('#dialog-title').focus({preventScroll:true});
   $('#listen-question').onclick=()=>{if(!solved)speak(answer.word,false,3);};
@@ -93,7 +105,7 @@ function showQuestion(){
     $('#dialog-title').textContent='✓ 找对啦！';
     $('#dialog-title').classList.add('success-heading');
     $('.game-feedback').classList.add('success');
-    $('.game-feedback').textContent=`真棒！这就是 ${answer.word}（${escapeText(answer.cn)}）！`;
+    $('.game-feedback').textContent=isSentenceLesson?`真棒！${practiceText(answer)}（${practiceTranslation(answer)}）`:`真棒！这就是 ${answer.word}（${escapeText(answer.cn)}）！`;
     correctPlayer.currentTime=0;
     correctPlayer.play().catch(()=>{});
     $('#listen-question').disabled=true;
