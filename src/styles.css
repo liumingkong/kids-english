@@ -21,3 +21,5 @@
 .course-breadcrumb+.hero{padding-top:24px}
 
 .animal-picture img,.flash-art img,.game-option img{max-width:90%;max-height:150px;object-fit:contain;pointer-events:none}.flash-art img{max-height:210px}
+
+.question-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:26px 30px;margin-bottom:26px;border:1px solid #dce5d3;border-radius:18px;background:#edf2e5}.question-card h3{font-size:28px;margin:8px 0;font-family:"Trebuchet MS",sans-serif}.question-card p{margin:6px 0;line-height:1.7}.question-card .question-tip{width:100%;color:var(--muted);font-size:14px}.sentence-lesson .animal-name{font-size:22px;line-height:1.5}.sentence-lesson .animal-info{gap:8px}.sentence-lesson .flash-body h2{font-size:36px;line-height:1.4}.sentence-lesson .animal-cn{font-size:14px}@media(max-width:650px){.question-card{padding:20px}.question-card h3{font-size:24px}.sentence-lesson .animal-name{font-size:18px}.sentence-lesson .sound-circle{width:28px;height:28px;flex-shrink:0;font-size:13px}.sentence-lesson .animal-info{padding:10px 2px 0}.sentence-lesson .animal-cn{font-size:12px}.sentence-lesson .flash-body h2{font-size:30px}}
