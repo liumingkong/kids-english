@@ -175,7 +175,8 @@ def build(root=ROOT):
             practice_heading='我喜欢的动物朋友' if sentences else html.escape(c['theme'])+'，你好！',
             practice_intro='点一点卡片，听完整的回答，再跟着说一句。' if sentences else '点一点卡片，听听它的英文名字。也可以跟着做个动作。',
             sentence_prompt=prompt,
-            audio_label='句子' if sentences else '单词',
+            audio_credit=html.escape(c.get('source', {}).get('audioCredit') or
+                (('句子' if sentences else '单词')+'为英语合成语音，课堂示范请看下方原视频。')),
             game_heading='听一听，喜欢谁？' if sentences else '谁在和你打招呼？',
             game_intro='听一句 I like …，找出句子里的动物朋友。' if sentences else '听一个英文名字，找一找是哪位动物朋友。',
             game_button='听句子找动物' if sentences else '听音找朋友',
@@ -237,7 +238,7 @@ def package(root,dest):
     build(root)
     dest=dest.resolve()
     dest.parent.mkdir(parents=True,exist_ok=True)
-    roots=['AGENTS.md','README.md','.gitignore','.nojekyll','COURSE_BRIEF.txt','src','scripts','courses','assets']
+    roots=['AGENTS.md','README.md','VIDEO_PROTECTION.md','.gitignore','.nojekyll','COURSE_BRIEF.txt','src','scripts','courses','assets']
     generated=list(build_file_names(root))
     paths=[]
     for name in roots+generated:
