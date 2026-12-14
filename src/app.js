@@ -123,6 +123,9 @@ function finishGame(){stopSound();$('#dialog-label').textContent='玩一玩 · �
 $('#start-game').onclick=startGame;
 $('#lyrics-lines').innerHTML=lesson.song.lines.map(([en,cn])=>`<p class="lyric-line"><strong>${escapeText(en)}</strong><small>${escapeText(cn)}</small></p>`).join('');$('#teacher-note').textContent=lesson.song.note;
 const video=$('#lesson-video');video.src=lesson.media.video;
+// A convenience deterrent only; public static media is not access-controlled.
+video.addEventListener('contextmenu',event=>event.preventDefault());
+video.addEventListener('dragstart',event=>event.preventDefault());
 function playFrom(songOnly){stopSound();const src=songOnly?lesson.media.songVideo:lesson.media.video;if(video.getAttribute('src')!==src)video.src=src;video.currentTime=0;video.setAttribute('aria-label',songOnly?'童谣片段':`${lesson.code} 课堂原视频`);$('.video-caption').textContent=songOnly?lesson.media.songCaption:lesson.media.fullCaption;video.play().catch(()=>toast('请点视频中的播放按钮开始观看。'));}
 $('#play-song').onclick=()=>playFrom(true);$('#play-full').onclick=()=>{$('#repeat-song').checked=false;playFrom(false);};video.addEventListener('play',stopSound);video.addEventListener('ended',()=>{if($('#repeat-song').checked)playFrom(true);});video.addEventListener('error',()=>toast('视频暂时无法加载，请刷新页面后再试一次。'));
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('当前浏览器暂不支持全屏，可放大窗口观看。');}catch{toast('当前浏览器暂不支持全屏，可放大窗口观看。');}};
