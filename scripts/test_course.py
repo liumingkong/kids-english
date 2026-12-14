@@ -12,8 +12,9 @@ class CourseWorkflowTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name)/'project';self.root.mkdir()
-        for name in ('src','courses'):
-            shutil.copytree(course.ROOT/name,self.root/name)
+        shutil.copytree(course.ROOT/'src',self.root/'src')
+        (self.root/'courses').mkdir()
+        shutil.copy2(course.ROOT/'courses/2026-12-13-k108.json',self.root/'courses/2026-12-13-k108.json')
         self.sample=json.loads((self.root/'courses/2026-12-13-k108.json').read_text())
         self.fake_assets(self.sample)
 
@@ -91,5 +92,23 @@ class CourseWorkflowTests(unittest.TestCase):
             restored=Path(self.temp.name)/'restored';z.extractall(restored)
         self.assertEqual(len(course.load_courses(restored/'kids-english')[0]),1)
         self.assertIn('index.html',course.build(restored/'kids-english'))
+
+    def test_sentence_course_preserves_old_course_and_own_progress(self):
+        c=json.loads((course.ROOT/'courses/2026-12-14-k108.json').read_text())
+        self.save(c);self.fake_assets(c)
+        output=course.build(self.root)
+        page=output['lesson-2026-12-14-k108.html']
+        self.assertIn('What animal do you like?',page)
+        self.assertIn('I like crocodile.',page)
+        self.assertIn('8 句动物回答',page)
+        self.assertIn('assets/2026-12-14-k108/question.mp3',page)
+        self.assertIn('8 个新单词',output['lesson-2026-12-13-k108.html'])
+        self.assertNotIn('id="listen-prompt"',output['lesson-2026-12-13-k108.html'])
+        catalog=json.loads(output['courses.js'].split('window.COURSES=')[1].rstrip(';\n'))
+        self.assertEqual(catalog[0]['id'],'2026-12-14-k108')
+        self.assertEqual(catalog[1]['id'],'k108-1213')
+        self.assertEqual(catalog[0]['wordKeys'][0],'lion')
+        (self.root/'assets'/c['slug']/'question.mp3').unlink()
+        with self.assertRaisesRegex(ValueError,'缺少素材'):course.build(self.root)
 
 if __name__=='__main__':unittest.main()
