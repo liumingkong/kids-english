@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#285b46">
+  <meta name="description" content="小小探险家的英语课程回顾。按日期、课程编号和主题，找到每一次认单词、玩游戏、唱童谣的小探险。">
+  <title>小小探险家 · 我的英语课程</title>
+  <link rel="stylesheet" href="catalog.css?v={{version}}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-flower" aria-hidden="true">✿</span><span>小小探险家<small>LITTLE EXPLORERS</small></span></a>
+    <span class="header-note">每一小步，都在长大。</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">OUR LITTLE LEARNING JOURNEY</p>
+        <h1 id="page-title">把每一次好奇，<br>收进<span>小小课程册。</span></h1>
+        <p class="intro-description">熟悉的动物、喜欢的小游戏、刚学会的歌。<br>选一节课，和孩子再玩一次。</p>
+        <div class="intro-meta"><span><b id="course-count">1</b> 次小探险</span><span>按日期慢慢积累</span><span>随时回来复习</span></div>
+      </div>
+      <div class="notebook" aria-hidden="true">
+        <div class="notebook-back"></div>
+        <div class="notebook-cover"><span class="book-label">MY LITTLE WORLD</span><span class="book-flower">✿</span><strong>我的探险册</strong><div class="book-lines"></div><small>听一听 · 玩一玩 · 唱一唱</small></div>
+        <span class="floating-note note-sun">☀</span><span class="floating-note note-music">♫</span><span class="book-caption">每次回顾，都是新的发现</span>
+      </div>
+    </section>
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-heading"><div><p class="eyebrow">THE COURSE COLLECTION</p><h2 id="library-title">我们的课程</h2><p>从最近的一次开始，也可以找找以前的老朋友。</p></div><span class="sort-note">最近的课程在前</span></div>
+      <form class="search-form" role="search" id="course-search-form">
+        <label for="course-search">找一节课</label>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="搜索日期、课程编号、主题或单词" autocomplete="off"><button id="clear-search" type="button" hidden>清空</button></div>
+      </form>
+      <p id="search-summary" class="search-summary" role="status"></p>
+      <div id="course-list"></div>
+      <div id="empty-state" class="empty-state" hidden><span aria-hidden="true">☘</span><h3>这节课还没找到</h3><p>试试日期、K108，或一个熟悉的单词。</p><button id="show-all" class="button" type="button">查看全部课程</button></div>
+      <noscript><p>请启用 JavaScript 查看课程目录，或直接{{noscript_courses}}。</p></noscript>
+    </section>
+    <aside class="parent-note"><span aria-hidden="true">♡</span><div><strong>不赶进度，按孩子的节奏来。</strong><p>今天愿意听一个词、玩一道题，或跟唱一句，就已经很棒。练习记录保存在当前设备的浏览器里。</p></div></aside>
+  </main>
+  <footer><span>✿ 小小探险家</span><span>让回顾，成为一件期待的小事。</span></footer>
+  <script src="courses.js?v={{version}}"></script><script src="catalog.js?v={{version}}"></script>
+</body>
+</html>
