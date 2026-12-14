@@ -29,7 +29,7 @@ function buildScene(){
 let state={heard:[],complete:false};
 try{const saved=JSON.parse(localStorage.getItem(lesson.id));if(saved&&Array.isArray(saved.heard))state={heard:saved.heard.filter(x=>lesson.words.some(w=>w.word===x)),complete:!!saved.complete};}catch{}
 function save(){try{localStorage.setItem(lesson.id,JSON.stringify(state));}catch{}}
-function updateProgress(){ $('#word-progress').textContent=`已听 ${state.heard.length} / ${lesson.words.length}`;document.querySelectorAll('.animal-card').forEach(el=>el.classList.toggle('heard',state.heard.includes(el.dataset.word)));if(state.complete){$('#finish').classList.add('completed');$('#finish').innerHTML='今天的小红花 <span>✿</span>';$('#finish-title').textContent='今天的你，又勇敢尝试了一点点';$('#finish-copy').textContent='小红花已经收好啦。想再听一遍，随时欢迎回来。';}}
+function updateProgress(){ $('#word-progress').textContent=`已听 ${state.heard.length} / ${lesson.words.length}`;if(state.complete){$('#finish').classList.add('completed');$('#finish').innerHTML='今天的小红花 <span>✿</span>';$('#finish-title').textContent='今天的你，又勇敢尝试了一点点';$('#finish-copy').textContent='小红花已经收好啦。想再听一遍，随时欢迎回来。';}}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('visible'),3500);}
 // Reuse the player unlocked by the initial click when questions advance automatically.
 const wordPlayer=new Audio();
@@ -58,7 +58,7 @@ function speak(word,mark=true,repetitions=1){
     toast(repetitions===3?'声音没有自动播放，点“再听三遍”即可重试。':'声音暂时没有播放，请点卡片再试一次。');
   });
 }
-$('#animal-grid').innerHTML=lesson.words.map(w=>`<button class="animal-card" data-word="${w.word}" aria-label="播放 ${escapeText(practiceText(w))}，${escapeText(practiceTranslation(w))}"><div class="animal-picture" style="background:${w.color}">${wordArt(w)}<span class="heard-badge" aria-label="已听">✓</span></div><div class="animal-info"><span class="animal-name">${escapeText(practiceText(w))}<span class="animal-cn">${escapeText(practiceTranslation(w))}</span></span><span class="sound-circle" aria-hidden="true">◖))</span></div></button>`).join('');
+$('#animal-grid').innerHTML=lesson.words.map(w=>`<button class="animal-card" data-word="${w.word}" aria-label="播放 ${escapeText(practiceText(w))}，${escapeText(practiceTranslation(w))}"><div class="animal-picture" style="background:${w.color}">${wordArt(w)}</div><div class="animal-info"><span class="animal-name">${escapeText(practiceText(w))}<span class="animal-cn">${escapeText(practiceTranslation(w))}</span></span><span class="sound-circle" aria-hidden="true">◖))</span></div></button>`).join('');
 document.querySelectorAll('.animal-card').forEach(el=>el.addEventListener('click',()=>speak(el.dataset.word)));
 $('#toggle-cn').addEventListener('click',()=>{const hidden=$('#animal-grid').classList.toggle('hide-chinese');$('#toggle-cn').textContent=hidden?'显示中文':'藏起中文';$('#toggle-cn').setAttribute('aria-pressed',hidden);});
 if(isSentenceLesson){
