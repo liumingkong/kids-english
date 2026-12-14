@@ -146,8 +146,48 @@
   },
   "source": {
     "notes": "用户提供：12.14 打卡内容 K108，问句及八个回答均按所提供的课堂原句保留。视频：49e4300a833ad0fe47bbbd59fab712b4.mp4；童谣截取 33.4–67.7 秒，截止于第二轮开唱前。",
-    "audio": "问句与回答使用系统 Samantha 英语合成语音；课堂原声见视频。",
-    "songNote": "页面练习提示由课件整理，不作为老师原话。"
+    "audio": "问句和八个回答从用户提供的本课视频中截取老师原声；轻度低频过滤、统一响度及边缘淡入淡出，保留原速与语调。游戏使用同一句原声三遍，间隔 0.6 秒。",
+    "songNote": "页面练习提示由课件整理，不作为老师原话。",
+    "audioCredit": "问句和回答来自本课老师原声，跟着熟悉的声音说一说。",
+    "audioCuts": {
+      "question.mp3": {
+        "start": 2.68,
+        "end": 4.77
+      },
+      "sentence-lion.mp3": {
+        "start": 5.27,
+        "end": 6.95
+      },
+      "sentence-snake.mp3": {
+        "start": 9.02,
+        "end": 10.6
+      },
+      "sentence-bear.mp3": {
+        "start": 14.1,
+        "end": 15.56
+      },
+      "sentence-elephant.mp3": {
+        "start": 17.88,
+        "end": 19.5
+      },
+      "sentence-tiger.mp3": {
+        "start": 19.63,
+        "end": 21.2
+      },
+      "sentence-monkey.mp3": {
+        "start": 24.8,
+        "end": 26.2
+      },
+      "sentence-crocodile.mp3": {
+        "start": 26.35,
+        "end": 28.15
+      },
+      "sentence-hippo.mp3": {
+        "start": 31.4,
+        "end": 33.2
+      }
+    },
+    "videoProtection": "公开播放版烧录课程日期、编号及请勿转载水印；仅为传播提醒，未提供鉴权或加密。"
   },
   "type": "sentences",
   "conversation": {
