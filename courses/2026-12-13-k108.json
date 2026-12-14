@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "status": "published",
+  "slug": "2026-12-13-k108",
+  "id": "k108-1213",
+  "date": "2026-12-13",
+  "code": "K108",
+  "title": "动物朋友 · 划船童谣",
+  "theme": "动物",
+  "description": "和八位动物朋友打招呼，用小耳朵找朋友，再一起轻轻划小船。",
+  "art": "animals",
+  "hero": {
+    "title": [
+      "今天，和动物朋友",
+      "一起去探险！"
+    ],
+    "description": [
+      "听一听，认一认，再划着小船唱首歌。",
+      "每一次小小的开口，都值得鼓励。"
+    ]
+  },
+  "words": [
+    {
+      "word": "lion",
+      "cn": "狮子",
+      "color": "#fff0cb",
+      "action": "张开双手，做一只威风的小狮子。",
+      "illustration": "lion",
+      "audio": "lion.mp3",
+      "gameAudio": "game/lion.mp3"
+    },
+    {
+      "word": "snake",
+      "cn": "蛇",
+      "color": "#e9f2d9",
+      "action": "伸出手臂，像小蛇一样轻轻扭一扭。",
+      "illustration": "snake",
+      "audio": "snake.mp3",
+      "gameAudio": "game/snake.mp3"
+    },
+    {
+      "word": "bear",
+      "cn": "熊",
+      "color": "#f4e6da",
+      "action": "抱抱自己，变成一只软乎乎的小熊。",
+      "illustration": "bear",
+      "audio": "bear.mp3",
+      "gameAudio": "game/bear.mp3"
+    },
+    {
+      "word": "elephant",
+      "cn": "大象",
+      "color": "#e9edf8",
+      "action": "把手臂变成长鼻子，轻轻摆一摆。",
+      "illustration": "elephant",
+      "audio": "elephant.mp3",
+      "gameAudio": "game/elephant.mp3"
+    },
+    {
+      "word": "tiger",
+      "cn": "老虎",
+      "color": "#ffead8",
+      "action": "举起两只小爪子，做一只小老虎。",
+      "illustration": "tiger",
+      "audio": "tiger.mp3",
+      "gameAudio": "game/tiger.mp3"
+    },
+    {
+      "word": "monkey",
+      "cn": "猴子",
+      "color": "#f6e9cf",
+      "action": "挠挠小脑袋，学一学调皮的小猴子。",
+      "illustration": "monkey",
+      "audio": "monkey.mp3",
+      "gameAudio": "game/monkey.mp3"
+    },
+    {
+      "word": "crocodile",
+      "cn": "鳄鱼",
+      "color": "#e2f0df",
+      "action": "伸出两只手臂，张开、合上鳄鱼的大嘴巴。",
+      "illustration": "crocodile",
+      "audio": "crocodile.mp3",
+      "gameAudio": "game/crocodile.mp3"
+    },
+    {
+      "word": "hippo",
+      "cn": "河马",
+      "color": "#eee6f5",
+      "action": "张大嘴巴，和小河马打个招呼。",
+      "illustration": "hippo",
+      "audio": "hippo.mp3",
+      "gameAudio": "game/hippo.mp3"
+    }
+  ],
+  "song": {
+    "title": "Row, Row, Row Your Boat",
+    "start": 18,
+    "lines": [
+      [
+        "Row, row, row your boat,",
+        "划呀，划呀，划小船。"
+      ],
+      [
+        "Gently down the stream.",
+        "轻轻地，顺着小溪漂。"
+      ],
+      [
+        "Merrily, merrily, merrily, merrily,",
+        "快乐地，快乐地，快乐地，快乐地。"
+      ],
+      [
+        "Life is but a dream.",
+        "生活就像一场梦。"
+      ]
+    ],
+    "note": "童谣新授今日第一次进行演唱，给孩子们时间慢慢来。",
+    "subtitle": "第一小段 · 初次学唱",
+    "heading": "小船摇呀摇",
+    "intro": "今天第一次学唱，先听一听，再试着跟一句。",
+    "action": "伸出双手，跟着节奏前后划一划。"
+  },
+  "media": {
+    "video": "lesson-k108.mp4",
+    "songVideo": "row-row-song.mp4",
+    "poster": "song-poster.jpg",
+    "feedbackAudio": "correct.mp3",
+    "fullCaption": "你提供的课堂原视频 · 约 58 秒",
+    "songCaption": "原视频中的童谣片段 · 约 40 秒"
+  },
+  "source": {
+    "notes": "用户提供：12.13 打卡内容 K108；视频原名 微信视频2026-12-13_085049_065.mp4。",
+    "audio": "英语合成语音，课堂示范以原视频为准。"
+  }
+}
