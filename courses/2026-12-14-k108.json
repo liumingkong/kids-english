@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "status": "published",
+  "slug": "2026-12-14-k108",
+  "id": "2026-12-14-k108",
+  "date": "2026-12-14",
+  "code": "K108",
+  "title": "你喜欢什么动物？ · 英语问答",
+  "theme": "动物问答",
+  "description": "听一听 What animal do you like?，用 I like … 说说喜欢的动物，再复习划船童谣。",
+  "art": "animals",
+  "hero": {
+    "title": [
+      "你喜欢什么动物？",
+      "用英语说说看！"
+    ],
+    "description": [
+      "What animal do you like?",
+      "选一位喜欢的动物朋友，试着说出完整的一句。"
+    ]
+  },
+  "words": [
+    {
+      "word": "lion",
+      "cn": "狮子",
+      "color": "#fff0cb",
+      "action": "先听问句，再看着狮子，试着说：I like lion.",
+      "illustration": "lion",
+      "audio": "sentence-lion.mp3",
+      "gameAudio": "game-lion.mp3",
+      "sentence": "I like lion.",
+      "sentenceCn": "我喜欢狮子。"
+    },
+    {
+      "word": "snake",
+      "cn": "蛇",
+      "color": "#e9f2d9",
+      "action": "先听问句，再看着蛇，试着说：I like snake.",
+      "illustration": "snake",
+      "audio": "sentence-snake.mp3",
+      "gameAudio": "game-snake.mp3",
+      "sentence": "I like snake.",
+      "sentenceCn": "我喜欢蛇。"
+    },
+    {
+      "word": "bear",
+      "cn": "熊",
+      "color": "#f4e6da",
+      "action": "先听问句，再看着熊，试着说：I like bear.",
+      "illustration": "bear",
+      "audio": "sentence-bear.mp3",
+      "gameAudio": "game-bear.mp3",
+      "sentence": "I like bear.",
+      "sentenceCn": "我喜欢熊。"
+    },
+    {
+      "word": "elephant",
+      "cn": "大象",
+      "color": "#e9edf8",
+      "action": "先听问句，再看着大象，试着说：I like elephant.",
+      "illustration": "elephant",
+      "audio": "sentence-elephant.mp3",
+      "gameAudio": "game-elephant.mp3",
+      "sentence": "I like elephant.",
+      "sentenceCn": "我喜欢大象。"
+    },
+    {
+      "word": "tiger",
+      "cn": "老虎",
+      "color": "#ffead8",
+      "action": "先听问句，再看着老虎，试着说：I like tiger.",
+      "illustration": "tiger",
+      "audio": "sentence-tiger.mp3",
+      "gameAudio": "game-tiger.mp3",
+      "sentence": "I like tiger.",
+      "sentenceCn": "我喜欢老虎。"
+    },
+    {
+      "word": "monkey",
+      "cn": "猴子",
+      "color": "#f6e9cf",
+      "action": "先听问句，再看着猴子，试着说：I like monkey.",
+      "illustration": "monkey",
+      "audio": "sentence-monkey.mp3",
+      "gameAudio": "game-monkey.mp3",
+      "sentence": "I like monkey.",
+      "sentenceCn": "我喜欢猴子。"
+    },
+    {
+      "word": "crocodile",
+      "cn": "鳄鱼",
+      "color": "#e2f0df",
+      "action": "先听问句，再看着鳄鱼，试着说：I like crocodile.",
+      "illustration": "crocodile",
+      "audio": "sentence-crocodile.mp3",
+      "gameAudio": "game-crocodile.mp3",
+      "sentence": "I like crocodile.",
+      "sentenceCn": "我喜欢鳄鱼。"
+    },
+    {
+      "word": "hippo",
+      "cn": "河马",
+      "color": "#eee6f5",
+      "action": "先听问句，再看着河马，试着说：I like hippo.",
+      "illustration": "hippo",
+      "audio": "sentence-hippo.mp3",
+      "gameAudio": "game-hippo.mp3",
+      "sentence": "I like hippo.",
+      "sentenceCn": "我喜欢河马。"
+    }
+  ],
+  "song": {
+    "title": "Row, Row, Row Your Boat",
+    "start": 33.4,
+    "lines": [
+      [
+        "Row, row, row your boat,",
+        "划呀，划呀，划小船。"
+      ],
+      [
+        "Gently down the stream.",
+        "轻轻地，顺着小溪漂。"
+      ],
+      [
+        "Merrily, merrily, merrily, merrily,",
+        "快乐地，快乐地，快乐地，快乐地。"
+      ],
+      [
+        "Life is but a dream.",
+        "生活就像一场梦。"
+      ]
+    ],
+    "note": "先听一遍，再跟着唱第一小段。愿意轻轻跟一句，或做划船动作，都很棒。",
+    "subtitle": "第一小段 · 再唱一遍",
+    "heading": "小船摇呀摇",
+    "intro": "熟悉的小船又来啦，和昨天的旋律再见一面。",
+    "action": "伸出双手，跟着节奏前后划一划。"
+  },
+  "media": {
+    "video": "lesson-k108.mp4",
+    "songVideo": "row-row-song.mp4",
+    "poster": "song-poster.jpg",
+    "feedbackAudio": "correct.mp3",
+    "fullCaption": "12.14 课堂原视频 · 约 73 秒",
+    "songCaption": "当天视频中的童谣第一小段 · 含前奏约 34 秒"
+  },
+  "source": {
+    "notes": "用户提供：12.14 打卡内容 K108，问句及八个回答均按所提供的课堂原句保留。视频：49e4300a833ad0fe47bbbd59fab712b4.mp4；童谣截取 33.4–67.7 秒，截止于第二轮开唱前。",
+    "audio": "问句与回答使用系统 Samantha 英语合成语音；课堂原声见视频。",
+    "songNote": "页面练习提示由课件整理，不作为老师原话。"
+  },
+  "type": "sentences",
+  "conversation": {
+    "question": "What animal do you like?",
+    "cn": "你喜欢什么动物？",
+    "audio": "question.mp3"
+  }
+}
