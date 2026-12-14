@@ -1,39 +1,85 @@
 # 小小探险家 · 儿童英语课程册
 
-访问网站：https://liumingkong.github.io/kids-english/
+每次课程一份资料、一组素材、一个独立网页；主页自动按日期和内容索引。现有 K108 的点读、听音小游戏、童谣和练习记录完整保留。
 
-## 课程结构
+- [课程主页](https://liumingkong.github.io/kids-english/)
+- [K108 · 2026.12.13](https://liumingkong.github.io/kids-english/lesson-2026-12-13-k108.html)
+- [给接手助手的 AGENTS.md](AGENTS.md)
 
-- `index.html`：全部课程主页，按月份分组、按日期倒序展示。
-- `courses.js`：课程目录；支持按日期、编号、主题、英文及中文单词搜索。
-- `catalog.js`、`catalog.css`：目录交互和样式。
-- `lesson-2026-12-13-k108.html`：2026.12.13 的 K108 独立课程页面。
-- `lesson.js`：该节 K108 课程的内容资料，后续新增课程不要覆盖此文件。
-- `app.js`、`styles.css`：当前动物课程使用的共享互动和样式。
-- `assets/`：K108 点读、三遍朗读、正确提示音、课堂视频和童谣片段。
+## 换一台电脑继续做
 
-每节课保留独立页面和链接。主页的旧网址不变，作为长期入口。
+1. 下载本仓库 ZIP 并解压，或 `git clone https://github.com/liumingkong/kids-english.git`。
+2. 用你使用的编程助手打开项目文件夹，告诉它：**“先阅读 AGENTS.md，再根据我提供的素材新增当天课程，保留历史课程。”**
+3. 提供日期、课程编号、单词/句型、童谣及素材。可以按 [COURSE_BRIEF.txt](COURSE_BRIEF.txt) 填写。资料文件存在 `courses/`，原始素材暂放 `materials/`。
+4. 本机有 Python 3.9 或更新版本即可构建，无需 npm install。Windows 如没有 `python3` 命令，用 `py -3` 替换。
 
-## 新增一节课程
+从 ZIP 解压后即使没有 Git 或 GitHub 登录，也能生成和本地预览。发布时才需要在新电脑登录自己的 GitHub；登录信息不放在项目里。
 
-1. 准备完整日期、课程编号、主题、单词、童谣及课堂素材。
-2. 建立新的独立 HTML 页面，例如 `lesson-2026-12-20-k109.html`，以及对应的课程资料文件。保留旧课程页面和 `lesson.js`，不要用新课覆盖历史内容。
-3. 复用适用的「认一认 → 玩一玩 → 唱一唱」结构，根据新课内容更新文案、插画与音视频路径。未来素材放进独立目录，例如 `assets/2026-12-20-k109/`。
-4. 在 `courses.js` 中追加一个课程对象。`id` 使用该课练习记录的唯一键；`date` 使用 `YYYY-MM-DD`；`href` 指向新课页面；填写标题、主题、单词、童谣和活动。不要改动旧课的 `id`。
-5. 上传新页面、资料、素材和更新后的目录文件到 GitHub `main` 分支。GitHub Pages 自动发布；旧课仍可访问。
+## 日常操作
 
-目前只收录实际提供的 2026.12.13 K108，不展示虚构的后续课。
+在项目根目录运行：
 
-## 听音小游戏
+```sh
+# 先检查旧课基线
+python3 scripts/course.py check
+# 例如创建一节新课草稿；日期/编号按真实课程填写
+python3 scripts/course.py new --date 2026-12-15 --code K109
+```
 
-进入每题自动读三遍，朗读期间所有选项保持可点；点击答案立即停止本题朗读。
-答错停留当前题，可继续选择或点击“再听三遍”。答对显示绿色勾选、鼓励语与提示音，1.5 秒后进入下一题。
-新题重建选项、清空反馈、重置焦点和按钮状态；触屏悬停不会产生残留选择边框。关闭活动会取消等待中的跳题。
+填写新建 JSON，并把处理后的音视频、图片放到相应 `assets/日期-编号/`。草稿不会显示在主页；内容齐全后改为 `published`。新增课程时不覆盖 `2026-12-13-k108.json`。目前只有一节真实课程，命令示例不是已安排的课程。
 
-## 发布与练习记录
+```sh
+python3 scripts/course.py build
+python3 -m unittest discover -s scripts -p 'test_*.py'
+python3 scripts/course.py serve --port 4187
+```
 
-GitHub Settings → Pages → Deploy from a branch → main / (root)。纯静态网站，无需构建。
-`已听`和小红花只保存在当前设备的浏览器，不上传打卡数据；主页与课程页使用同一课程记录。
-更新共享脚本和样式时同步提高页面引用中的版本号，减少旧缓存影响。
+打开终端显示的本机网址。预览只监听本机；关闭终端或 Ctrl+C 即可停止。素材/源码改动后重新 build 并刷新浏览器。如果端口被占用，换一个端口，不要结束其他项目的服务。
 
-本仓库包含课程参考视频及系统合成的英文发音，不附带对第三方素材的额外授权。
+## 文件怎么找
+
+```text
+kids-english/
+├── AGENTS.md / README.md / COURSE_BRIEF.txt
+├── courses/              每课 JSON，唯一课程资料源
+├── assets/               按日期-编号归档的公开素材
+│   └── 2026-12-13-k108/   K108 点读、视频、封面、game/ 三遍发音
+├── materials/            原始素材暂存（不提交、不打包）
+├── src/                  共享 HTML 模板、JS、CSS
+├── scripts/              构建工具与回归测试
+├── index.html            自动生成的课程目录
+├── lesson-日期-编号.html   自动生成的每课页面
+├── courses.js            自动生成的公开目录数据
+└── app.js / styles.css / catalog.js / catalog.css  自动生成的发布脚本和样式
+```
+
+根目录的网页是为了 GitHub Pages 直接发布而保留。修改 `courses/` 和 `src/`，再执行 build，不能只改根目录生成文件。构建不会清空仓库，不会自动删除旧课。
+
+## 新主题与素材
+
+当前内置八种动物插画。新增颜色、食物等主题时，为单词提供自己的 `image` 和可选课程 `cover`；不要复用不相关动物图。单词数由资料决定，支持不同长度的课。
+
+当前模板需要词汇和童谣视频。若当天课型不同，助手应依据实际内容扩展模板，而不是编造童谣或复制旧课素材。资料字段详见 K108 JSON 和 AGENTS.md。
+
+如制作音视频，另需安装官方 ffmpeg/ffprobe；构建本身不需要这些工具。媒体检查：
+
+```sh
+python3 scripts/course.py media-check
+```
+
+它会检查音频非静音以及 MP4 的 H.264/AAC 编码；仍需试听三遍次数、词音准确性与观看剪辑内容。合成音频生成成功不一定代表有声音。
+
+## 发布和迁移
+
+GitHub Pages 使用 `main` 分支 `/ (root)`，保留 `.nojekyll`，不需要额外 Actions 工作流。把检查后的新课程、素材、源码和生成文件一并提交推送；等待原有 Pages 部署成功。首页网址不变，新课会自动进入目录。
+
+无 Git 命令行认证时可用 GitHub 网页按相同目录上传，覆盖同名生成文件。不要把其他项目的部署密钥复用过来。GitHub 网页 Code → Download ZIP 得到的是可继续维护的完整项目。
+
+```sh
+# 另存一份可携带的项目 ZIP（不含原始素材、凭据、Git 目录）
+python3 scripts/course.py package --output ../kids-english-project.zip
+```
+
+小红花、已听记录只保存在当前浏览器，换设备不会同步；K108 原有课程 id 不变。用户原始视频、公开素材与合成发音的来源记录在课程 JSON 中，本项目不额外授予第三方素材版权。
+
+兼容说明：`assets/` 中早期未按日期归档的文件、`assets/game/` 和根目录 `lesson.js` 仅保留给旧缓存页面使用，不是新课素材源。新课和当前构建只引用 `assets/日期-编号/`；不要继续修改兼容文件。

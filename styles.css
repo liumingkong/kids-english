@@ -19,3 +19,5 @@
 .course-breadcrumb{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:24px;font-size:14px;color:var(--muted)}
 .course-breadcrumb a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .course-breadcrumb+.hero{padding-top:24px}
+
+.animal-picture img,.flash-art img,.game-option img{max-width:90%;max-height:150px;object-fit:contain;pointer-events:none}.flash-art img{max-height:210px}
