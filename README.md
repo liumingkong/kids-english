@@ -2,6 +2,8 @@
 
 每次课程一份资料、一组素材、一个独立网页；主页自动按日期和内容索引。现有 K108 的点读、听音小游戏、童谣和练习记录完整保留。
 
+首页顶部可直接进入最新课程。每天新增并发布课程后，该入口自动更新，列表按课程日期倒序显示，最新课程始终在最前；补录旧课不会改变最新入口。
+
 - [课程主页](https://liumingkong.github.io/kids-english/)
 - [K108 · 2026.12.13](https://liumingkong.github.io/kids-english/lesson-2026-12-13-k108.html)
 - [给接手助手的 AGENTS.md](AGENTS.md)
