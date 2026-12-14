@@ -1,0 +1,95 @@
+import copy
+import json
+import shutil
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+import course
+
+class CourseWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name)/'project';self.root.mkdir()
+        for name in ('src','courses'):
+            shutil.copytree(course.ROOT/name,self.root/name)
+        self.sample=json.loads((self.root/'courses/2026-12-13-k108.json').read_text())
+        self.fake_assets(self.sample)
+
+    def fake_assets(self,data):
+        for name in course.media_files(data):
+            p=self.root/'assets'/data['slug']/name
+            p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b'test placeholder')
+
+    def save(self,data):
+        (self.root/'courses'/(data['slug']+'.json')).write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
+
+    def test_existing_link_record_and_repeatable_build(self):
+        first=course.build(self.root)
+        second=course.build(self.root)
+        self.assertEqual(first,second)
+        page=first['lesson-2026-12-13-k108.html']
+        self.assertIn('"id":"k108-1213"',page)
+        self.assertIn('assets/2026-12-13-k108/game/lion.mp3',page)
+        self.assertNotIn('{{',page)
+
+    def test_second_course_and_variable_word_count(self):
+        another=copy.deepcopy(self.sample)
+        another.update(slug='2027-01-02-k109',id='2027-01-02-k109',date='2027-01-02',code='K109',title='测试课程')
+        another['words']=another['words'][:3]
+        self.save(another);self.fake_assets(another)
+        output=course.build(self.root)
+        self.assertIn('lesson-2026-12-13-k108.html',output)
+        self.assertIn('3 个新单词',output['lesson-2027-01-02-k109.html'])
+        catalog=json.loads(output['courses.js'].split('window.COURSES=')[1].rstrip(';\n'))
+        self.assertEqual([c['code'] for c in catalog],['K109','K108'])
+
+    def test_draft_skipped_and_new_never_overwrites(self):
+        course.new_course(self.root,'2026-12-14','K109')
+        with self.assertRaisesRegex(ValueError,'已存在'):
+            course.new_course(self.root,'2026-12-14','K109')
+        output=course.build(self.root)
+        self.assertNotIn('lesson-2026-12-14-k109.html',output)
+        self.assertNotIn('K109',output['courses.js'])
+
+    def test_missing_asset_keeps_previous_output(self):
+        course.build(self.root);before=(self.root/'index.html').read_bytes()
+        (self.root/'assets'/self.sample['slug']/'lion.mp3').unlink()
+        with self.assertRaisesRegex(ValueError,'缺少素材'):
+            course.build(self.root)
+        self.assertEqual((self.root/'index.html').read_bytes(),before)
+
+    def test_reject_path_escape_and_unknown_illustration(self):
+        self.sample['words'][0]['audio']='../private.mp3';self.save(self.sample)
+        with self.assertRaisesRegex(ValueError,'越出'):
+            course.load_courses(self.root)
+        self.sample['words'][0].update(audio='lion.mp3',illustration='apple');self.save(self.sample)
+        with self.assertRaisesRegex(ValueError,'必须提供 image'):
+            course.load_courses(self.root)
+
+    def test_escape_user_text_and_cache_invalidation(self):
+        initial=course.build(self.root)
+        self.sample['title']='小朋友 <script>alert(1)</script>'
+        self.sample['song']['note']='</script><script>bad()</script>'
+        self.save(self.sample)
+        changed=course.build(self.root)
+        page=changed['lesson-2026-12-13-k108.html']
+        self.assertNotIn('<script>bad()',page)
+        self.assertIn('\\u003c/script\\u003e',page)
+        self.assertNotEqual(initial['index.html'],changed['index.html'])
+
+    def test_portable_package_excludes_private_materials(self):
+        (self.root/'materials').mkdir();(self.root/'materials/README.md').write_text('guide')
+        (self.root/'materials/private.mp4').write_bytes(b'private')
+        (self.root/'.env').write_text('secret')
+        out=Path(self.temp.name)/'portable.zip'
+        course.package(self.root,out)
+        with zipfile.ZipFile(out) as z:
+            self.assertNotIn('kids-english/.env',z.namelist())
+            self.assertNotIn('kids-english/materials/private.mp4',z.namelist())
+            restored=Path(self.temp.name)/'restored';z.extractall(restored)
+        self.assertEqual(len(course.load_courses(restored/'kids-english')[0]),1)
+        self.assertIn('index.html',course.build(restored/'kids-english'))
+
+if __name__=='__main__':unittest.main()
