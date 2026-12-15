@@ -111,4 +111,27 @@ class CourseWorkflowTests(unittest.TestCase):
         (self.root/'assets'/c['slug']/'question.mp3').unlink()
         with self.assertRaisesRegex(ValueError,'缺少素材'):course.build(self.root)
 
+    def test_classroom_video_without_song_and_separate_word_audio(self):
+        c=json.loads((course.ROOT/'courses/2026-12-14-k108.json').read_text())
+        c.pop('song')
+        c['media'].pop('songVideo')
+        c['media'].pop('songCaption')
+        c['words'][0]['wordAudio']='word-lion.mp3'
+        c['teacherNote']='请注意 hippo 发音。'
+        self.save(c)
+        self.fake_assets(c)
+        output=course.build(self.root)
+        page=output['lesson-2026-12-14-k108.html']
+        self.assertIn('id="classroom"',page)
+        self.assertNotIn('href="#song"',page)
+        self.assertIn('请注意 hippo 发音。',page)
+        self.assertIn('assets/2026-12-14-k108/word-lion.mp3?v=',page)
+        self.assertIn('href="#song"',output['lesson-2026-12-13-k108.html'])
+        catalog=json.loads(output['courses.js'].split('window.COURSES=')[1].rstrip(';\n'))
+        self.assertNotIn('song',catalog[0])
+        self.assertIn('单词点读',catalog[0]['activities'])
+        (self.root/'assets'/c['slug']/'word-lion.mp3').unlink()
+        with self.assertRaisesRegex(ValueError,'缺少素材'):
+            course.build(self.root)
+
 if __name__=='__main__':unittest.main()

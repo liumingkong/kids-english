@@ -41,12 +41,16 @@ def asset_path(root, course, value):
     return target
 
 
+def video_keys(course):
+    return ('video', 'songVideo') if course.get('song') is not None else ('video',)
+
+
 def media_files(course):
     for word in course['words']:
-        for key in ('audio','gameAudio','image'):
+        for key in ('audio','gameAudio','wordAudio','image'):
             if word.get(key):
                 yield word[key]
-    for key in ('video','songVideo','poster','feedbackAudio'):
+    for key in video_keys(course) + ('poster','feedbackAudio'):
         yield course['media'][key]
     if course.get('type') == 'sentences':
         yield course['conversation']['audio']
@@ -99,15 +103,22 @@ def load_courses(root=ROOT):
                 for key in ('sentence','sentenceCn'): text(w,key)
             require(re.fullmatch(r'#[0-9a-fA-F]{6}',w.get('color','')), f'{slug}/{word}: color 须为六位十六进制颜色')
             require(w.get('illustration') in BUILTINS or w.get('image'), f'{slug}/{word}: 非内置动物必须提供 image 图片')
+            if 'wordAudio' in w:
+                text(w,'wordAudio')
             if w.get('image'):
                 require(Path(w['image']).suffix.lower() in ('.png','.jpg','.jpeg','.webp'), f'{slug}/{word}: 图片使用 PNG/JPEG/WebP')
-        song = c.get('song',{})
-        for key in ('title','subtitle','heading','intro','action','note'):
-            text(song,key)
-        require(isinstance(song.get('start'),(int,float)) and song['start']>=0, f'{slug}: song.start 必须为原视频中童谣开始秒数，且不小于 0')
-        require(isinstance(song.get('lines'),list) and song['lines'] and all(isinstance(line,list) and len(line)==2 and all(isinstance(s,str) and s.strip() for s in line) for line in song['lines']),f'{slug}: 歌词须为英文、中文对照数组')
-        for key in ('video','songVideo','poster','feedbackAudio','fullCaption','songCaption'):
+        song = c.get('song')
+        if song is not None:
+            for key in ('title','subtitle','heading','intro','action','note'):
+                text(song,key)
+            require(isinstance(song.get('start'),(int,float)) and song['start']>=0, f'{slug}: song.start 必须为原视频中童谣开始秒数，且不小于 0')
+            require(isinstance(song.get('lines'),list) and song['lines'] and all(isinstance(line,list) and len(line)==2 and all(isinstance(s,str) and s.strip() for s in line) for line in song['lines']),f'{slug}: 歌词须为英文、中文对照数组')
+            for key in ('songVideo','songCaption'):
+                text(c.get('media',{}),key)
+        for key in ('video','poster','feedbackAudio','fullCaption'):
             text(c.get('media',{}),key)
+        if 'teacherNote' in c:
+            text(c,'teacherNote')
         for name in media_files(c):
             asset_path(root,c,name)
         courses.append(c)
@@ -145,25 +156,31 @@ def build(root=ROOT):
         prefix='assets/'+c['slug']+'/'
         def url(name): return prefix+name+'?v='+version
         for word in runtime['words']:
-            for key in ('audio','gameAudio','image'):
+            for key in ('audio','gameAudio','wordAudio','image'):
                 if word.get(key): word[key]=url(word[key])
         if c.get('type') == 'sentences': runtime['conversation']['audio']=url(c['conversation']['audio'])
-        for key in ('video','songVideo','poster','feedbackAudio'):
+        for key in video_keys(c) + ('poster','feedbackAudio'):
             runtime['media'][key]=url(runtime['media'][key])
         page='lesson-'+c['slug']+'.html'
         item={k:c[k] for k in ('id','date','code','title','theme','description','art')}
-        item.update(href=page,words=[w['word']+' '+w['cn'] for w in c['words']],song=c['song']['title'],songNote=c['song']['subtitle'],activities=['单词点读','听音小游戏','童谣跟唱'])
+        song=c.get('song')
+        item.update(href=page,words=[w['word']+' '+w['cn'] for w in c['words']],activities=['单词点读','听音小游戏'])
+        if song:
+            item.update(song=song['title'],songNote=song['subtitle'])
         sentences=c.get('type')=='sentences'
         item['practiceUnit']='句回答' if sentences else '个单词'
         if sentences:
             item['words']=[w['sentence']+' '+w['sentenceCn'] for w in c['words']]
             item['wordKeys']=[w['word'] for w in c['words']]
             item['question']=c['conversation']['question']+' '+c['conversation']['cn']
-            item['activities']=['句子点读','听句子找动物','童谣跟唱']
+            item['activities']=['句子点读','听句子找动物']
+        item['activities'].append('童谣跟唱' if song else '课堂视频')
+        if any(w.get('wordAudio') for w in c['words']):
+            item['activities'].insert(0, '单词点读')
         if c.get('cover'): item['cover']=url(c['cover'])
         catalog.append(item)
         values={key:html.escape(str(c[key]),quote=True) for key in ('code','date','theme','title','description')}
-        values.update(version=version,date_full=c['date'].replace('-','.'),date_short=c['date'][5:].replace('-','.'),hero_title='<br>'.join(map(html.escape,c['hero']['title'])),hero_description='<br>'.join(map(html.escape,c['hero']['description'])),word_count=len(c['words']),song_count=1,poster=html.escape(runtime['media']['poster'],quote=True),full_caption=html.escape(c['media']['fullCaption']),learning_note=html.escape(f"认识 {len(c['words'])} 个单词；接触《{c['song']['title']}》。{c['song']['note']}"),lesson_json=json_js(runtime))
+        values.update(version=version,date_full=c['date'].replace('-','.'),date_short=c['date'][5:].replace('-','.'),hero_title='<br>'.join(map(html.escape,c['hero']['title'])),hero_description='<br>'.join(map(html.escape,c['hero']['description'])),word_count=len(c['words']),poster=html.escape(runtime['media']['poster'],quote=True),full_caption=html.escape(c['media']['fullCaption']),lesson_json=json_js(runtime))
         prompt=''
         if sentences:
             q=c['conversation']
@@ -180,10 +197,28 @@ def build(root=ROOT):
             game_heading='听一听，喜欢谁？' if sentences else '谁在和你打招呼？',
             game_intro='听一句 I like …，找出句子里的动物朋友。' if sentences else '听一个英文名字，找一找是哪位动物朋友。',
             game_button='听句子找动物' if sentences else '听音找朋友',
-            parent_steps='先听问句，让孩子点选喜欢的动物并跟读回答；再玩听句子找动物；最后复习童谣。孩子累了，随时可以停下来。' if sentences else '先看图听单词，让孩子选择愿意跟读的单词；再玩一轮听音找朋友；最后看童谣、一起划船。孩子累了，随时可以停下来。')
-        if sentences: values['learning_note']=html.escape('练习 '+c['conversation']['question']+' 和 I like …，再复习《'+c['song']['title']+'》第一小段。')
-        for field in ('heading','intro','subtitle','title','action'):
-            values['song_'+field]=html.escape(c['song'][field])
+            teacher_reminder=f'<p class="teacher-reminder"><strong>温馨提示</strong> {html.escape(c["teacherNote"])}</p>' if c.get('teacherNote') else '',
+        )
+        if any(w.get('wordAudio') for w in c['words']):
+            values['practice_intro']='点动物卡片听完整回答，也可以单独听每个动物的英文名字。'
+        parent_steps = ('先听问句，让孩子点选喜欢的动物并跟读回答；再玩听句子找动物；最后'
+                        if sentences else '先看图听单词，让孩子选择愿意跟读的单词；再玩一轮听音找朋友；最后')
+        values['parent_steps'] = parent_steps + ('复习童谣。' if song else '回看课堂视频。') + '孩子累了，随时可以停下来。'
+        learning_note = ('练习 '+c['conversation']['question']+' 和 I like …' if sentences
+                         else f"认识 {len(c['words'])} 个单词")
+        if song:
+            learning_note += '，再复习《'+song['title']+'》第一小段。' if sentences else '；接触《'+song['title']+'》。'+song['note']
+            values.update(media_href='#song',media_label='唱一唱',media_link='<span>♫</span> 先听童谣',
+                          media_meta='1 首童谣',media_icon='♫',media_route='一起轻轻划小船')
+            for field in ('heading','intro','subtitle','title','action'):
+                values['song_'+field]=html.escape(song[field])
+        else:
+            learning_note += '。'
+            values.update(media_href='#classroom',media_label='看视频',media_link='看课堂视频',
+                          media_meta='课堂视频',media_icon='▶',media_route='回看老师示范')
+        values['learning_note']=html.escape(learning_note)
+        media_template='song.html' if song else 'classroom.html'
+        values['media_section']=render((root/'src'/media_template).read_text(encoding='utf-8'),values)
         output[page]=render((root/'src/lesson.html').read_text(encoding='utf-8'),values)
     links='、'.join(f'<a href="{c["href"]}">{html.escape(c["date"]+" · "+c["code"]+" "+c["title"])}</a>' for c in catalog)
     output['index.html']=render((root/'src/home.html').read_text(encoding='utf-8'),dict(version=version,noscript_courses=links))
@@ -217,6 +252,7 @@ def check_media(root=ROOT):
     courses,_=load_courses(root)
     for c in courses:
         audios={w[key] for w in c['words'] for key in ('audio','gameAudio')}
+        audios.update(w['wordAudio'] for w in c['words'] if w.get('wordAudio'))
         audios.add(c['media']['feedbackAudio'])
         if c.get('type') == 'sentences': audios.add(c['conversation']['audio'])
         for name in sorted(audios):
@@ -224,14 +260,14 @@ def check_media(root=ROOT):
             result=subprocess.run(['ffmpeg','-hide_banner','-i',str(path),'-af','volumedetect','-f','null','-'],capture_output=True,text=True,check=True)
             match=re.search(r'max_volume: (-?[\d.]+|\-inf) dB',result.stderr)
             require(match and match[1]!='-inf' and float(match[1])>-55,f'音频可能静音: {name}')
-        for key in ('video','songVideo'):
+        for key in video_keys(c):
             path=asset_path(root,c,c['media'][key])
             r=subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)],capture_output=True,text=True,check=True)
             info=json.loads(r.stdout);streams=info['streams']
             require(any(s.get('codec_type')=='video' and s.get('codec_name')=='h264' for s in streams),f'{path.name}: iPad 发布视频须为 H.264')
             require(any(s.get('codec_type')=='audio' and s.get('codec_name')=='aac' for s in streams),f'{path.name}: 须有 AAC 音轨')
             require(float(info['format'].get('duration',0))>0,f'{path.name}: 无效时长')
-        print(f"{c['slug']}: {len(audios)} 个音频非静音，两个视频编码通过")
+        print(f"{c['slug']}: {len(audios)} 个音频非静音，{len(video_keys(c))} 个视频编码通过")
 
 
 def package(root,dest):

@@ -37,13 +37,13 @@ const correctPlayer=new Audio(lesson.media.feedbackAudio);
 correctPlayer.volume=0.55;
 let playing=null,soundRun=0;
 function stopSound(){soundRun++;wordPlayer.onended=null;wordPlayer.pause();correctPlayer.pause();playing=null;document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));}
-function speak(word,mark=true,repetitions=1){
+function speak(word,mark=true,repetitions=1,wordOnly=false){
   stopSound();$('#lesson-video')?.pause();
   const run=soundRun,audio=wordPlayer;
   const entry=lesson.words.find(item=>item.word===word);
-  audio.src=repetitions===3?entry.gameAudio:entry.audio;
+  audio.src=wordOnly?entry.wordAudio:repetitions===3?entry.gameAudio:entry.audio;
   playing=audio;
-  const card=document.querySelector(`[data-word="${word}"]`);
+  const card=document.querySelector(wordOnly?`[data-word-audio="${word}"]`:`[data-word="${word}"]`);
   if(card)card.classList.add('speaking');
   audio.onended=()=>{
     if(run!==soundRun)return;
@@ -58,7 +58,12 @@ function speak(word,mark=true,repetitions=1){
     toast(repetitions===3?'声音没有自动播放，点“再听三遍”即可重试。':'声音暂时没有播放，请点卡片再试一次。');
   });
 }
-$('#animal-grid').innerHTML=lesson.words.map(w=>`<button class="animal-card" data-word="${w.word}" aria-label="播放 ${escapeText(practiceText(w))}，${escapeText(practiceTranslation(w))}"><div class="animal-picture" style="background:${w.color}">${wordArt(w)}</div><div class="animal-info"><span class="animal-name">${escapeText(practiceText(w))}<span class="animal-cn">${escapeText(practiceTranslation(w))}</span></span><span class="sound-circle" aria-hidden="true">◖))</span></div></button>`).join('');
+$('#animal-grid').innerHTML=lesson.words.map(w=>{
+  const card=`<button class="animal-card" data-word="${w.word}" aria-label="播放 ${escapeText(practiceText(w))}，${escapeText(practiceTranslation(w))}"><div class="animal-picture" style="background:${w.color}">${wordArt(w)}</div><div class="animal-info"><span class="animal-name">${escapeText(practiceText(w))}<span class="animal-cn">${escapeText(practiceTranslation(w))}</span></span><span class="sound-circle" aria-hidden="true">◖))</span></div></button>`;
+  if(!w.wordAudio)return card;
+  return `<div class="animal-practice">${card}<button class="small-button word-audio" data-word-audio="${w.word}" aria-label="听单词 ${escapeText(w.word)}">${escapeText(w.word)} <span aria-hidden="true">◖))</span></button></div>`;
+}).join('');
+document.querySelectorAll('[data-word-audio]').forEach(el=>el.addEventListener('click',()=>speak(el.dataset.wordAudio,false,1,true)));
 document.querySelectorAll('.animal-card').forEach(el=>el.addEventListener('click',()=>speak(el.dataset.word)));
 $('#toggle-cn').addEventListener('click',()=>{const hidden=$('#animal-grid').classList.toggle('hide-chinese');$('#toggle-cn').textContent=hidden?'显示中文':'藏起中文';$('#toggle-cn').setAttribute('aria-pressed',hidden);});
 if(isSentenceLesson){
@@ -119,15 +124,18 @@ function showQuestion(){
   });
   speak(answer.word,false,3);
 }
-function finishGame(){stopSound();$('#dialog-label').textContent='玩一玩 · 动物朋友都到齐啦';$('#activity-content').innerHTML=`<div class="game-body game-complete"><div class="big-flower">✿</div><h2 id="dialog-title">${lesson.words.length} 位朋友，都找到啦！</h2><p>谢谢你认真听每一声招呼。<br>现在，一起去听这节课的童谣吧。</p><button class="button primary" id="game-to-song">去听划船歌 <span>♫</span></button><p><button class="text-link" id="game-again">还想再玩一次</button></p></div>`;$('#game-to-song').onclick=()=>{dialog.close();$('#song').scrollIntoView({behavior:'smooth'});};$('#game-again').onclick=startGame;}
+function finishGame(){const nextSection=lesson.song?'#song':'#classroom';stopSound();$('#dialog-label').textContent='玩一玩 · 动物朋友都到齐啦';$('#activity-content').innerHTML=`<div class="game-body game-complete"><div class="big-flower">✿</div><h2 id="dialog-title">${lesson.words.length} 位朋友，都找到啦！</h2><p>谢谢你认真听每一声招呼。<br>${lesson.song?'现在，一起去听这节课的童谣吧。':'还可以和家长一起回看课堂视频。'}</p><button class="button primary" id="game-to-song">${lesson.song?'去听划船歌 <span>♫</span>':'看课堂视频'}</button><p><button class="text-link" id="game-again">还想再玩一次</button></p></div>`;$('#game-to-song').onclick=()=>{dialog.close();$(nextSection).scrollIntoView({behavior:'smooth'});};$('#game-again').onclick=startGame;}
 $('#start-game').onclick=startGame;
-$('#lyrics-lines').innerHTML=lesson.song.lines.map(([en,cn])=>`<p class="lyric-line"><strong>${escapeText(en)}</strong><small>${escapeText(cn)}</small></p>`).join('');$('#teacher-note').textContent=lesson.song.note;
 const video=$('#lesson-video');video.src=lesson.media.video;
 // A convenience deterrent only; public static media is not access-controlled.
 video.addEventListener('contextmenu',event=>event.preventDefault());
 video.addEventListener('dragstart',event=>event.preventDefault());
-function playFrom(songOnly){stopSound();const src=songOnly?lesson.media.songVideo:lesson.media.video;if(video.getAttribute('src')!==src)video.src=src;video.currentTime=0;video.setAttribute('aria-label',songOnly?'童谣片段':`${lesson.code} 课堂原视频`);$('.video-caption').textContent=songOnly?lesson.media.songCaption:lesson.media.fullCaption;video.play().catch(()=>toast('请点视频中的播放按钮开始观看。'));}
-$('#play-song').onclick=()=>playFrom(true);$('#play-full').onclick=()=>{$('#repeat-song').checked=false;playFrom(false);};video.addEventListener('play',stopSound);video.addEventListener('ended',()=>{if($('#repeat-song').checked)playFrom(true);});video.addEventListener('error',()=>toast('视频暂时无法加载，请刷新页面后再试一次。'));
+if(lesson.song){
+  $('#lyrics-lines').innerHTML=lesson.song.lines.map(([en,cn])=>`<p class="lyric-line"><strong>${escapeText(en)}</strong><small>${escapeText(cn)}</small></p>`).join('');$('#teacher-note').textContent=lesson.song.note;
+  function playFrom(songOnly){stopSound();const src=songOnly?lesson.media.songVideo:lesson.media.video;if(video.getAttribute('src')!==src)video.src=src;video.currentTime=0;video.setAttribute('aria-label',songOnly?'童谣片段':`${lesson.code} 课堂原视频`);$('.video-caption').textContent=songOnly?lesson.media.songCaption:lesson.media.fullCaption;video.play().catch(()=>toast('请点视频中的播放按钮开始观看。'));}
+  $('#play-song').onclick=()=>playFrom(true);$('#play-full').onclick=()=>{$('#repeat-song').checked=false;playFrom(false);};video.addEventListener('ended',()=>{if($('#repeat-song').checked)playFrom(true);});
+}
+video.addEventListener('play',stopSound);video.addEventListener('error',()=>toast('视频暂时无法加载，请刷新页面后再试一次。'));
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('当前浏览器暂不支持全屏，可放大窗口观看。');}catch{toast('当前浏览器暂不支持全屏，可放大窗口观看。');}};
 $('#finish').onclick=()=>{if(!state.complete){state.complete=true;save();updateProgress();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<30;i++){const confetti=document.createElement('i');confetti.className='confetti';confetti.style.cssText=`left:${Math.random()*100}%;background:${['#e8b85b','#789b6d','#c98c76','#b0a0c1'][i%4]};animation-delay:${Math.random()*.5}s`;document.body.append(confetti);setTimeout(()=>confetti.remove(),3500);}}}toast('小红花已记在这台设备上，今天的尝试值得鼓励！');};
 $('#reset-progress').onclick=()=>{state={heard:[],complete:false};save();updateProgress();$('#finish').classList.remove('completed');$('#finish').innerHTML='我今天练习啦 <span>✿</span>';$('#finish-title').textContent='给今天的自己，一朵小红花';$('#finish-copy').textContent='不用一次全记住。和爸爸妈妈说说，你最喜欢哪位动物朋友？';toast('练习记录已重置，可以重新出发啦。');};

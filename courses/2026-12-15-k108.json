@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "status": "published",
+  "slug": "2026-12-15-k108",
+  "id": "2026-12-15-k108",
+  "date": "2026-12-15",
+  "code": "K108",
+  "title": "你喜欢什么动物？ · 英语问答",
+  "theme": "动物问答",
+  "description": "复习 8 个动物单词，听问句、跟读 I like …，玩听音找动物。请注意 hippo 的发音。",
+  "art": "animals",
+  "hero": {
+    "title": [
+      "你喜欢什么动物？",
+      "用英语说说看！"
+    ],
+    "description": [
+      "What animal do you like?",
+      "选一位喜欢的动物朋友，试着说出完整的一句。"
+    ]
+  },
+  "words": [
+    {
+      "word": "lion",
+      "cn": "狮子",
+      "color": "#fff0cb",
+      "action": "先听问句，再看着狮子，试着说：I like lion.",
+      "illustration": "lion",
+      "audio": "sentence-lion.mp3",
+      "gameAudio": "game-lion.mp3",
+      "sentence": "I like lion.",
+      "sentenceCn": "我喜欢狮子。",
+      "wordAudio": "word-lion.mp3"
+    },
+    {
+      "word": "snake",
+      "cn": "蛇",
+      "color": "#e9f2d9",
+      "action": "先听问句，再看着蛇，试着说：I like snake.",
+      "illustration": "snake",
+      "audio": "sentence-snake.mp3",
+      "gameAudio": "game-snake.mp3",
+      "sentence": "I like snake.",
+      "sentenceCn": "我喜欢蛇。",
+      "wordAudio": "word-snake.mp3"
+    },
+    {
+      "word": "bear",
+      "cn": "熊",
+      "color": "#f4e6da",
+      "action": "先听问句，再看着熊，试着说：I like bear.",
+      "illustration": "bear",
+      "audio": "sentence-bear.mp3",
+      "gameAudio": "game-bear.mp3",
+      "sentence": "I like bear.",
+      "sentenceCn": "我喜欢熊。",
+      "wordAudio": "word-bear.mp3"
+    },
+    {
+      "word": "elephant",
+      "cn": "大象",
+      "color": "#e9edf8",
+      "action": "先听问句，再看着大象，试着说：I like elephant.",
+      "illustration": "elephant",
+      "audio": "sentence-elephant.mp3",
+      "gameAudio": "game-elephant.mp3",
+      "sentence": "I like elephant.",
+      "sentenceCn": "我喜欢大象。",
+      "wordAudio": "word-elephant.mp3"
+    },
+    {
+      "word": "tiger",
+      "cn": "老虎",
+      "color": "#ffead8",
+      "action": "先听问句，再看着老虎，试着说：I like tiger.",
+      "illustration": "tiger",
+      "audio": "sentence-tiger.mp3",
+      "gameAudio": "game-tiger.mp3",
+      "sentence": "I like tiger.",
+      "sentenceCn": "我喜欢老虎。",
+      "wordAudio": "word-tiger.mp3"
+    },
+    {
+      "word": "monkey",
+      "cn": "猴子",
+      "color": "#f6e9cf",
+      "action": "先听问句，再看着猴子，试着说：I like monkey.",
+      "illustration": "monkey",
+      "audio": "sentence-monkey.mp3",
+      "gameAudio": "game-monkey.mp3",
+      "sentence": "I like monkey.",
+      "sentenceCn": "我喜欢猴子。",
+      "wordAudio": "word-monkey.mp3"
+    },
+    {
+      "word": "crocodile",
+      "cn": "鳄鱼",
+      "color": "#e2f0df",
+      "action": "先听问句，再看着鳄鱼，试着说：I like crocodile.",
+      "illustration": "crocodile",
+      "audio": "sentence-crocodile.mp3",
+      "gameAudio": "game-crocodile.mp3",
+      "sentence": "I like crocodile.",
+      "sentenceCn": "我喜欢鳄鱼。",
+      "wordAudio": "word-crocodile.mp3"
+    },
+    {
+      "word": "hippo",
+      "cn": "河马",
+      "color": "#eee6f5",
+      "action": "先听问句，再看着河马，试着说：I like hippo.",
+      "illustration": "hippo",
+      "audio": "sentence-hippo.mp3",
+      "gameAudio": "game-hippo.mp3",
+      "sentence": "I like hippo.",
+      "sentenceCn": "我喜欢河马。",
+      "wordAudio": "word-hippo.mp3"
+    }
+  ],
+  "media": {
+    "video": "lesson-k108.mp4",
+    "poster": "classroom-poster.jpg",
+    "feedbackAudio": "correct.mp3",
+    "fullCaption": "12.15 课堂视频 · 约 51 秒"
+  },
+  "source": {
+    "notes": "用户提供 12.15 打卡内容 K108：八个动物单词、一个问句和八个回答，以及 hippo 发音提示。课堂素材：7e420d8973e62f662b2ebe81103fbe50.mp4。",
+    "audio": "问句、动物单词和八个回答截取自本课视频老师原声，保留原速，统一音量。游戏音频复用同一句原声三遍，间隔 0.6 秒。",
+    "audioCredit": "单词、问句和回答都来自本课老师原声。",
+    "audioCuts": {
+      "question.mp3": {
+        "start": 20.96,
+        "end": 23.03
+      },
+      "word-lion.mp3": {
+        "start": 4.35,
+        "end": 5.22
+      },
+      "word-snake.mp3": {
+        "start": 6.17,
+        "end": 7.04
+      },
+      "word-bear.mp3": {
+        "start": 7.25,
+        "end": 8.08
+      },
+      "word-elephant.mp3": {
+        "start": 9.04,
+        "end": 10.09
+      },
+      "word-tiger.mp3": {
+        "start": 11.24,
+        "end": 12.16
+      },
+      "word-monkey.mp3": {
+        "start": 13.08,
+        "end": 13.6
+      },
+      "word-crocodile.mp3": {
+        "start": 14.61,
+        "end": 15.58
+      },
+      "word-hippo.mp3": {
+        "start": 16.55,
+        "end": 17.34
+      },
+      "sentence-lion.mp3": {
+        "start": 25.46,
+        "end": 27.16
+      },
+      "sentence-snake.mp3": {
+        "start": 27.17,
+        "end": 28.95
+      },
+      "sentence-bear.mp3": {
+        "start": 32.33,
+        "end": 33.84
+      },
+      "sentence-elephant.mp3": {
+        "start": 33.86,
+        "end": 35.96
+      },
+      "sentence-tiger.mp3": {
+        "start": 37.82,
+        "end": 39.58
+      },
+      "sentence-monkey.mp3": {
+        "start": 43.0,
+        "end": 44.6
+      },
+      "sentence-crocodile.mp3": {
+        "start": 44.61,
+        "end": 46.4
+      },
+      "sentence-hippo.mp3": {
+        "start": 49.6,
+        "end": 51.33
+      }
+    },
+    "videoProtection": "公开视频烧录课程日期、编号和仅供课程复习提示。"
+  },
+  "type": "sentences",
+  "conversation": {
+    "question": "What animal do you like?",
+    "cn": "你喜欢什么动物？",
+    "audio": "question.mp3"
+  },
+  "teacherNote": "请注意 hippo 发音。"
+}
