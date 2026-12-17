@@ -151,4 +151,20 @@ class CourseWorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'每句童谣'):
             course.build(self.root)
 
+    def test_segment_audio_and_review_prompt_use_versioned_course_assets(self):
+        c=json.loads((course.ROOT/'courses/2026-12-17-k108.json').read_text())
+        target=json.loads((course.ROOT/'courses/2026-12-15-k108.json').read_text())
+        self.save(c)
+        self.fake_assets(c)
+        self.save(target)
+        self.fake_assets(target)
+        page=course.build(self.root)['lesson-2026-12-17-k108.html']
+        self.assertIn('id="speaking-question"',page)
+        self.assertIn('assets/2026-12-15-k108/question.mp3?v=',page)
+        self.assertIn('assets/2026-12-17-k108/rhyme-1-part-1.mp3?v=',page)
+        c['song']['segments'][0][0]['text']='A different line'
+        self.save(c)
+        with self.assertRaisesRegex(ValueError,'拼回原句'):
+            course.build(self.root)
+
 if __name__=='__main__':unittest.main()

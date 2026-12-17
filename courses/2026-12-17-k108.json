@@ -97,11 +97,43 @@
       "rhyme-2.mp3",
       "rhyme-3.mp3"
     ],
-    "note": "老师在视频里分段示范。先听一遍，跟着读，再试着把整句连起来。",
+    "note": "卡住时，可以只跟一小段，或者请家长一起说。说错了没关系，准备好了再试一次。",
     "subtitle": "3 句童谣 · 老师分段示范",
-    "heading": "听童谣，跟着说",
-    "intro": "可以看老师的手势，也可以点每句旁边的按钮，听老师分段示范。",
-    "action": "听到 scream 就把手放在嘴边；听到 roar 就学狮子吼一声；听到 shake 就轻轻扭动身体。"
+    "heading": "童谣分段跟读",
+    "intro": "每句分成两小段。先点一句里的两小段，听老师读完一段就跟读。再听完整示范，试着把两段连起来。",
+    "action": "听到 scream 就把手放在嘴边；听到 roar 就学狮子吼一声；听到 shake 就轻轻扭动身体。",
+    "segments": [
+      [
+        {
+          "text": "If you see a crocodile,",
+          "audio": "rhyme-1-part-1.mp3"
+        },
+        {
+          "text": "don't forget to scream.",
+          "audio": "rhyme-1-part-2.mp3"
+        }
+      ],
+      [
+        {
+          "text": "If you see a Lion,",
+          "audio": "rhyme-2-part-1.mp3"
+        },
+        {
+          "text": "don't forget to roar.",
+          "audio": "rhyme-2-part-2.mp3"
+        }
+      ],
+      [
+        {
+          "text": "If you see a little Snake,",
+          "audio": "rhyme-3-part-1.mp3"
+        },
+        {
+          "text": "don't forget to shake.",
+          "audio": "rhyme-3-part-2.mp3"
+        }
+      ]
+    ]
   },
   "media": {
     "video": "lesson-k108.mp4",
@@ -150,6 +182,30 @@
       },
       "rhyme-3.mp3": {
         "start": 39.08,
+        "end": 49.49
+      },
+      "rhyme-1-part-1.mp3": {
+        "start": 19.58,
+        "end": 24.74
+      },
+      "rhyme-1-part-2.mp3": {
+        "start": 24.74,
+        "end": 29.99
+      },
+      "rhyme-2-part-1.mp3": {
+        "start": 29.99,
+        "end": 33.73
+      },
+      "rhyme-2-part-2.mp3": {
+        "start": 33.73,
+        "end": 39.04
+      },
+      "rhyme-3-part-1.mp3": {
+        "start": 39.08,
+        "end": 44.12
+      },
+      "rhyme-3-part-2.mp3": {
+        "start": 44.12,
         "end": 49.49
       }
     },

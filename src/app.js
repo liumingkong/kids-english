@@ -87,6 +87,54 @@ function playClip(source, message, onEnded, onError){
 if(isSentenceLesson){
   $('#listen-prompt').onclick=()=>playClip(lesson.conversation.audio,'请再点一次“听问句”。');
 }
+if(lesson.speaking){
+  const practice=lesson.speaking;
+  const status=$('#speaking-status');
+  const help=$('#speaking-help');
+  const hint=$('#speaking-hint');
+  const animal=$('#speaking-animal');
+  const model=$('#speaking-model');
+  practice.answers.forEach((answer,index)=>{
+    animal.add(new Option(answer.label,index));
+  });
+  function closeHint(){
+    help.hidden=true;
+    help.setAttribute('aria-expanded','false');
+    hint.hidden=true;
+    model.textContent='';
+  }
+  function inviteAnswer(){
+    help.hidden=false;
+    status.textContent='慢慢想，准备好了就自己答一句。';
+  }
+  $('#speaking-question').onclick=()=>{
+    closeHint();
+    status.textContent='先听完问题。';
+    playClip(practice.audio,'',inviteAnswer,()=>{
+      inviteAnswer();
+      toast('音频暂时无法播放，也可以请家长读屏幕上的问题。');
+    });
+  };
+  $('#speaking-parent').onclick=()=>{
+    stopSound();
+    $('#lesson-video').pause();
+    closeHint();
+    inviteAnswer();
+  };
+  help.onclick=()=>{
+    hint.hidden=!hint.hidden;
+    help.setAttribute('aria-expanded',String(!hint.hidden));
+  };
+  animal.onchange=()=>{
+    stopSound();
+    model.textContent='';
+  };
+  $('#speaking-answer').onclick=()=>{
+    const answer=practice.answers[animal.selectedIndex];
+    model.textContent=answer.text;
+    playClip(answer.audio,'请再点一次“听老师怎么答”。');
+  };
+}
 if(lesson.art==='generic'&&lesson.cover){
   const cover=new Image();
   cover.src=lesson.cover;
@@ -162,12 +210,23 @@ const video=$('#lesson-video');video.src=lesson.media.video;
 video.addEventListener('contextmenu',event=>event.preventDefault());
 video.addEventListener('dragstart',event=>event.preventDefault());
 if(lesson.song){
-  $('#lyrics-lines').innerHTML=lesson.song.lines.map(([en,cn],index)=>`
-    <div class="lyric-line"><strong lang="en">${escapeText(en)}</strong><small>${escapeText(cn)}</small>
-    ${lesson.song.lineAudio?`<button class="small-button lyric-audio" data-line="${index}"
-      aria-label="听第 ${index+1} 句老师示范">听老师示范 <span aria-hidden="true">◖))</span></button>`:''}</div>`).join('');
-  document.querySelectorAll('.lyric-audio').forEach(button=>{
-    button.onclick=()=>playClip(lesson.song.lineAudio[button.dataset.line],'请再点一次“听老师示范”。');
+  const song=lesson.song;
+  $('#lyrics-lines').innerHTML=song.lines.map(([en,cn],index)=>{
+    const segments=song.segments?.[index];
+    const partButtons=segments?.map((part,partIndex)=>`
+      <button class="small-button" data-rhyme-line="${index}" data-rhyme-part="${partIndex}">
+        <span aria-hidden="true">◖))</span> <span lang="en">${escapeText(part.text)}</span>
+      </button>`).join('');
+    return `<div class="lyric-line"><strong lang="en">${escapeText(en)}</strong><small>${escapeText(cn)}</small>
+      ${partButtons?`<div class="rhyme-parts" role="group" aria-label="第 ${index+1} 句分段跟读">${partButtons}</div>`:''}
+      ${song.lineAudio?`<button class="small-button lyric-audio" data-rhyme-line="${index}"
+        aria-label="听第 ${index+1} 句完整示范">${segments?'听完整示范，再连起来说':'听老师示范'} <span aria-hidden="true">◖))</span></button>`:''}
+      </div>`;
+  }).join('');
+  document.querySelectorAll('[data-rhyme-line]').forEach(button=>{
+    const {rhymeLine,rhymePart}=button.dataset;
+    const audio=rhymePart===undefined?song.lineAudio[rhymeLine]:song.segments[rhymeLine][rhymePart].audio;
+    button.onclick=()=>playClip(audio,'音频暂时没有播放，请再点一次。');
   });
   $('#teacher-note').textContent=lesson.song.note;
   function playFrom(songOnly){stopSound();const src=songOnly?lesson.media.songVideo:lesson.media.video;if(video.getAttribute('src')!==src)video.src=src;video.currentTime=0;video.setAttribute('aria-label',songOnly?'童谣片段':`${lesson.code} 课堂原视频`);$('.video-caption').textContent=songOnly?lesson.media.songCaption:lesson.media.fullCaption;video.play().catch(()=>toast('请点视频中的播放按钮开始观看。'));}

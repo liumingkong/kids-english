@@ -1,0 +1,32 @@
+    <section class="section speaking-section" id="speaking" aria-labelledby="speaking-title">
+      <h2 id="speaking-title">听完问题，再开口</h2>
+      <p>先听老师问，也可以请家长读问题。想好了再答，说错了也可以再试一次。</p>
+      <div class="speaking-card">
+        <h3 lang="en">{{ask_question}}</h3>
+        <p>{{ask_cn}}</p>
+        <div class="speaking-actions">
+          <button class="button primary" id="speaking-question">听老师问 <span aria-hidden="true">◖))</span></button>
+          <button class="small-button" id="speaking-parent">家长来问</button>
+        </div>
+        <p id="speaking-status" aria-live="polite"></p>
+        <button class="small-button" id="speaking-help" aria-expanded="false" aria-controls="speaking-hint" hidden>给我一点提示</button>
+        <div id="speaking-hint" hidden>
+          <p lang="en"><strong>I like …</strong></p>
+          <div class="speaking-actions">
+            <label for="speaking-animal">选一种喜欢的动物</label>
+            <select id="speaking-animal"></select>
+            <button class="small-button" id="speaking-answer">听老师怎么答 <span aria-hidden="true">◖))</span></button>
+          </div>
+          <p id="speaking-model" lang="en"></p>
+        </div>
+      </div>
+      <details class="parent-speaking">
+        <summary>家长陪练 · 名字和年龄</summary>
+        <p>先问一句，等孩子准备好再回答。卡住时，可以分成几小段带着说。</p>
+        <p><strong lang="en">What’s your name?</strong> 你叫什么名字？</p>
+        <p lang="en">My / name is / …</p>
+        <p><strong lang="en">How old are you?</strong> 你几岁了？</p>
+        <p lang="en">I am / … / years old.</p>
+      </details>
+{{review_link}}
+    </section>

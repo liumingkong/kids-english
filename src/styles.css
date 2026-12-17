@@ -58,3 +58,70 @@
   margin-top: .65rem;
   min-height: 44px;
 }
+
+.hero-actions,
+.speaking-actions {
+  flex-wrap: wrap;
+}
+
+.speaking-section {
+  padding: clamp(16px, 4vw, 32px);
+  background: #edf3e8;
+  border-radius: 18px;
+}
+
+.speaking-section p {
+  line-height: 1.65;
+}
+
+.speaking-card,
+.parent-speaking {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  padding: 16px;
+  margin: 14px 0;
+}
+
+.speaking-card h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+.speaking-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.speaking-actions select,
+.speaking-card .small-button {
+  min-height: 44px;
+  font: inherit;
+}
+
+.speaking-actions select {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.parent-speaking summary {
+  padding-block: 7px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.rhyme-parts {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.rhyme-parts button {
+  text-align: left;
+  white-space: normal;
+  min-height: 44px;
+}
