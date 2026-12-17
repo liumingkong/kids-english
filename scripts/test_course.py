@@ -134,4 +134,21 @@ class CourseWorkflowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'缺少素材'):
             course.build(self.root)
 
+    def test_rhyme_with_recordings_and_link_to_published_sentence_lesson(self):
+        target=json.loads((course.ROOT/'courses/2026-12-15-k108.json').read_text())
+        self.save(target)
+        self.fake_assets(target)
+        self.sample['reviewLesson']=target['slug']
+        self.sample['song']['lineAudio']=['line-'+str(i)+'.mp3' for i in range(4)]
+        self.save(self.sample)
+        self.fake_assets(self.sample)
+        page=course.build(self.root)['lesson-2026-12-13-k108.html']
+        self.assertIn('lesson-2026-12-15-k108.html#animals',page)
+        self.assertIn('What animal do you like?',page)
+        self.assertIn('assets/2026-12-13-k108/line-0.mp3?v=',page)
+        self.sample['song']['lineAudio'].pop()
+        self.save(self.sample)
+        with self.assertRaisesRegex(ValueError,'每句童谣'):
+            course.build(self.root)
+
 if __name__=='__main__':unittest.main()

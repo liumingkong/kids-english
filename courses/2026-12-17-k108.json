@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "status": "published",
+  "slug": "2026-12-17-k108",
+  "id": "2026-12-17-k108",
+  "date": "2026-12-17",
+  "code": "K108",
+  "title": "小船划呀划 · 单词与童谣句",
+  "theme": "小船与童谣",
+  "description": "跟老师原声练习 boat、row 等 6 个单词，再跟读鳄鱼、狮子和小蛇的 3 句童谣。",
+  "art": "generic",
+  "hero": {
+    "title": [
+      "小船划呀划",
+      "听老师说，跟着做"
+    ],
+    "description": [
+      "先听清每个单词，再跟着老师读。",
+      "听一听鳄鱼、狮子和小蛇的童谣句。"
+    ]
+  },
+  "words": [
+    {
+      "word": "boat",
+      "cn": "小船",
+      "color": "#fff0cb",
+      "action": "用双手合成一艘小船。",
+      "image": "boat.webp",
+      "audio": "boat.mp3",
+      "gameAudio": "game-boat.mp3"
+    },
+    {
+      "word": "row",
+      "cn": "划船",
+      "color": "#e1f0ec",
+      "action": "双手握住想象中的船桨，划一划。",
+      "image": "row.webp",
+      "audio": "row.mp3",
+      "gameAudio": "game-row.mp3"
+    },
+    {
+      "word": "scream",
+      "cn": "尖叫",
+      "color": "#ffead8",
+      "action": "把手放在嘴边，做一个惊讶的表情。",
+      "image": "scream.webp",
+      "audio": "scream.mp3",
+      "gameAudio": "game-scream.mp3"
+    },
+    {
+      "word": "roar",
+      "cn": "吼叫",
+      "color": "#fff0cb",
+      "action": "学狮子张大嘴巴，轻轻吼一下。",
+      "image": "roar.webp",
+      "audio": "roar.mp3",
+      "gameAudio": "game-roar.mp3"
+    },
+    {
+      "word": "stream",
+      "cn": "小溪",
+      "color": "#e3f0df",
+      "action": "用手指画出弯弯的小溪。",
+      "image": "stream.webp",
+      "audio": "stream.mp3",
+      "gameAudio": "game-stream.mp3"
+    },
+    {
+      "word": "shake",
+      "cn": "摇晃",
+      "color": "#eee6f5",
+      "action": "扭一扭身体，再轻轻摇摇手。",
+      "image": "shake.webp",
+      "audio": "shake.mp3",
+      "gameAudio": "game-shake.mp3"
+    }
+  ],
+  "song": {
+    "title": "Row, Row, Row Your Boat",
+    "start": 19.58,
+    "lines": [
+      [
+        "If you see a crocodile, don't forget to scream.",
+        "如果你看见鳄鱼，别忘了大声尖叫。"
+      ],
+      [
+        "If you see a Lion, don't forget to roar.",
+        "如果你看见狮子，别忘了大声吼叫。"
+      ],
+      [
+        "If you see a little Snake, don't forget to shake.",
+        "如果你看见小蛇，别忘了扭动身体。"
+      ]
+    ],
+    "lineAudio": [
+      "rhyme-1.mp3",
+      "rhyme-2.mp3",
+      "rhyme-3.mp3"
+    ],
+    "note": "老师在视频里分段示范。先听一遍，跟着读，再试着把整句连起来。",
+    "subtitle": "3 句童谣 · 老师分段示范",
+    "heading": "听童谣，跟着说",
+    "intro": "可以看老师的手势，也可以点每句旁边的按钮，听老师分段示范。",
+    "action": "听到 scream 就把手放在嘴边；听到 roar 就学狮子吼一声；听到 shake 就轻轻扭动身体。"
+  },
+  "media": {
+    "video": "lesson-k108.mp4",
+    "songVideo": "rhyme-lines.mp4",
+    "poster": "rhyme-poster.jpg",
+    "feedbackAudio": "correct.mp3",
+    "fullCaption": "12.17 完整课堂 · 约 50 秒",
+    "songCaption": "三句童谣的分段示范 · 约 30 秒"
+  },
+  "source": {
+    "notes": "用户提供 12.17 K108 六个词、三句童谣和课堂视频 a98b63990528a262e73b57d4d0ebf874.mp4。动物问答回顾依据用户转述的老师反馈，链接至 12.15 句型课。",
+    "audio": "单词取本课老师原声，无变速。童谣句保留老师分段及重复的原始示范，做轻度低频过滤并统一音量。游戏复用同个读音三遍，间隔 0.6 秒。",
+    "audioCredit": "点卡片听安老师真实读音，再跟着说一遍。",
+    "audioCuts": {
+      "boat.mp3": {
+        "start": 3.78,
+        "end": 4.57
+      },
+      "row.mp3": {
+        "start": 6.01,
+        "end": 7.01
+      },
+      "scream.mp3": {
+        "start": 8.18,
+        "end": 9.22
+      },
+      "roar.mp3": {
+        "start": 10.64,
+        "end": 11.48
+      },
+      "stream.mp3": {
+        "start": 12.59,
+        "end": 13.62
+      },
+      "shake.mp3": {
+        "start": 14.57,
+        "end": 15.59
+      },
+      "rhyme-1.mp3": {
+        "start": 19.58,
+        "end": 29.99
+      },
+      "rhyme-2.mp3": {
+        "start": 29.99,
+        "end": 39.04
+      },
+      "rhyme-3.mp3": {
+        "start": 39.08,
+        "end": 49.49
+      }
+    },
+    "illustration": "ImageGen 原创水粉插画：小船、划船、尖叫、狮吼、小溪、扭动的小蛇。",
+    "videoProtection": "发布版烧录课程编号、日期及仅供课程复习水印。"
+  },
+  "type": "words",
+  "cover": "boat.webp",
+  "reviewLesson": "2026-12-15-k108",
+  "teacherNote": "复习时先听安老师的音频，留意她怎么问、怎么读，再跟着说。"
+}

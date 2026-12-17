@@ -54,6 +54,7 @@ def media_files(course):
         yield course['media'][key]
     if course.get('type') == 'sentences':
         yield course['conversation']['audio']
+    yield from (course.get('song') or {}).get('lineAudio', ())
     if course.get('cover'):
         yield course['cover']
 
@@ -113,6 +114,10 @@ def load_courses(root=ROOT):
                 text(song,key)
             require(isinstance(song.get('start'),(int,float)) and song['start']>=0, f'{slug}: song.start 必须为原视频中童谣开始秒数，且不小于 0')
             require(isinstance(song.get('lines'),list) and song['lines'] and all(isinstance(line,list) and len(line)==2 and all(isinstance(s,str) and s.strip() for s in line) for line in song['lines']),f'{slug}: 歌词须为英文、中文对照数组')
+            if 'lineAudio' in song:
+                clips = song['lineAudio']
+                require(isinstance(clips,list) and len(clips)==len(song['lines']),
+                        f'{slug}: 每句童谣须对应一个点读文件')
             for key in ('songVideo','songCaption'):
                 text(c.get('media',{}),key)
         for key in ('video','poster','feedbackAudio','fullCaption'):
@@ -122,6 +127,12 @@ def load_courses(root=ROOT):
         for name in media_files(c):
             asset_path(root,c,name)
         courses.append(c)
+    review_targets = {c['slug'] for c in courses if c.get('type') == 'sentences'}
+    for c in courses:
+        if 'reviewLesson' in c:
+            target = text(c, 'reviewLesson')
+            require(target != c['slug'] and target in review_targets,
+                    f"{c['slug']}: reviewLesson 须引用另一节已发布的句型课")
     require(courses, '至少需要一节 published 课程；草稿不会发布')
     courses.sort(key=lambda c:(c['date'],c['code']),reverse=True)
     return courses,drafts
@@ -161,6 +172,9 @@ def build(root=ROOT):
         if c.get('type') == 'sentences': runtime['conversation']['audio']=url(c['conversation']['audio'])
         for key in video_keys(c) + ('poster','feedbackAudio'):
             runtime['media'][key]=url(runtime['media'][key])
+        if c.get('cover'): runtime['cover']=url(c['cover'])
+        if (c.get('song') or {}).get('lineAudio'):
+            runtime['song']['lineAudio']=[url(name) for name in c['song']['lineAudio']]
         page='lesson-'+c['slug']+'.html'
         item={k:c[k] for k in ('id','date','code','title','theme','description','art')}
         song=c.get('song')
@@ -184,7 +198,7 @@ def build(root=ROOT):
         prompt=''
         if sentences:
             q=c['conversation']
-            prompt=f'<div class="question-card"><div><span class="eyebrow">ASK &amp; ANSWER</span><h3>{html.escape(q["question"])}</h3><p>{html.escape(q["cn"])}</p></div><button id="listen-prompt" class="button primary">听问句 <span aria-hidden="true">◖))</span></button><p class="question-tip">先听问句，再点一张动物卡片。听一听，也试着回答。</p></div>'
+            prompt=f'<div class="question-card"><div><span class="eyebrow">ASK &amp; ANSWER</span><h3>{html.escape(q["question"])}</h3><p>{html.escape(q["cn"])}</p></div><button id="listen-prompt" class="button primary">听问句 <span aria-hidden="true">◖))</span></button><p class="question-tip">先听老师怎么问，再跟着回答。家长陪练时，可以先用英语问孩子这一句。</p></div>'
         values.update(
             practice_label='说一说' if sentences else '认一认',
             practice_meta=f'{len(c["words"])} 句动物回答 · 1 个问句' if sentences else f'{len(c["words"])} 个新单词',
@@ -199,9 +213,25 @@ def build(root=ROOT):
             game_button='听句子找动物' if sentences else '听音找朋友',
             teacher_reminder=f'<p class="teacher-reminder"><strong>温馨提示</strong> {html.escape(c["teacherNote"])}</p>' if c.get('teacherNote') else '',
         )
+        values['review_section'] = ''
+        if c.get('reviewLesson'):
+            target = next(course for course in courses if course['slug']==c['reviewLesson'])
+            question = html.escape(target['conversation']['question'])
+            review_url = 'lesson-'+target['slug']+'.html#animals'
+            values['review_section'] = (
+                '<aside class="gentle-note review-note"><div><strong>用英语问，再用英语答</strong>'
+                f'<p>复习动物问答时，先听老师发问。家长陪练时，先问 <b lang="en">{question}</b>，'
+                '等孩子听完，再请孩子用 <span lang="en">I like …</span> 回答。</p>'
+                f'<a class="text-link" href="{review_url}">去听老师问，再回答</a></div></aside>')
+        if c['art'] == 'generic' and not sentences:
+            values.update(practice_heading='听一听，跟着说', practice_route='听老师读单词',
+                          practice_meta=f'{len(c["words"])} 个单词',
+                          practice_intro='点一张卡片，先听老师读一遍，再跟着说。',
+                          game_heading='听单词，找图片', game_intro='听清老师读的单词，点对应的图。找对后，再跟着读一遍。',
+                          game_button='开始听音游戏')
         if any(w.get('wordAudio') for w in c['words']):
             values['practice_intro']='点动物卡片听完整回答，也可以单独听每个动物的英文名字。'
-        parent_steps = ('先听问句，让孩子点选喜欢的动物并跟读回答；再玩听句子找动物；最后'
+        parent_steps = ('先听老师的问句，再跟读回答。家长陪练时先问同一句，等孩子用英语回答；再玩听句子找动物；最后'
                         if sentences else '先看图听单词，让孩子选择愿意跟读的单词；再玩一轮听音找朋友；最后')
         values['parent_steps'] = parent_steps + ('复习童谣。' if song else '回看课堂视频。') + '孩子累了，随时可以停下来。'
         learning_note = ('练习 '+c['conversation']['question']+' 和 I like …' if sentences
@@ -210,6 +240,9 @@ def build(root=ROOT):
             learning_note += '，再复习《'+song['title']+'》第一小段。' if sentences else '；接触《'+song['title']+'》。'+song['note']
             values.update(media_href='#song',media_label='唱一唱',media_link='<span>♫</span> 先听童谣',
                           media_meta='1 首童谣',media_icon='♫',media_route='一起轻轻划小船')
+            if song.get('lineAudio'):
+                values.update(media_label='跟读童谣',media_link='<span>♫</span> 听童谣句',
+                              media_meta=f'{len(song["lines"])} 句童谣',media_route='听一句，做个动作')
             for field in ('heading','intro','subtitle','title','action'):
                 values['song_'+field]=html.escape(song[field])
         else:
@@ -253,6 +286,7 @@ def check_media(root=ROOT):
     for c in courses:
         audios={w[key] for w in c['words'] for key in ('audio','gameAudio')}
         audios.update(w['wordAudio'] for w in c['words'] if w.get('wordAudio'))
+        audios.update((c.get('song') or {}).get('lineAudio', ()))
         audios.add(c['media']['feedbackAudio'])
         if c.get('type') == 'sentences': audios.add(c['conversation']['audio'])
         for name in sorted(audios):
