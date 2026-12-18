@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "status": "published",
+  "slug": "2026-12-18-k108",
+  "id": "2026-12-18-k108",
+  "date": "2026-12-18",
+  "code": "K108",
+  "title": "小船划呀划 · 三段童谣一起唱",
+  "theme": "小船与童谣",
+  "description": "听老师原声复习 6 个单词，分段跟读三句，再跟唱鳄鱼、狮子和小蛇三段童谣。",
+  "art": "generic",
+  "hero": {
+    "title": [
+      "小船划呀划",
+      "跟着唱三段"
+    ],
+    "description": [
+      "先听单词，再把童谣的两小段连成一句。",
+      "划着小船去遇见鳄鱼、狮子和小蛇。"
+    ]
+  },
+  "words": [
+    {
+      "word": "boat",
+      "cn": "小船",
+      "color": "#fff0cb",
+      "action": "用双手合成一艘小船。",
+      "image": "boat.webp",
+      "audio": "boat.mp3",
+      "gameAudio": "game-boat.mp3"
+    },
+    {
+      "word": "row",
+      "cn": "划船",
+      "color": "#e1f0ec",
+      "action": "双手握住想象中的船桨，划一划。",
+      "image": "row.webp",
+      "audio": "row.mp3",
+      "gameAudio": "game-row.mp3"
+    },
+    {
+      "word": "scream",
+      "cn": "尖叫",
+      "color": "#ffead8",
+      "action": "把手放在嘴边，做一个惊讶的表情。",
+      "image": "scream.webp",
+      "audio": "scream.mp3",
+      "gameAudio": "game-scream.mp3"
+    },
+    {
+      "word": "roar",
+      "cn": "吼叫",
+      "color": "#fff0cb",
+      "action": "学狮子张大嘴巴，轻轻吼一下。",
+      "image": "roar.webp",
+      "audio": "roar.mp3",
+      "gameAudio": "game-roar.mp3"
+    },
+    {
+      "word": "stream",
+      "cn": "小溪",
+      "color": "#e3f0df",
+      "action": "用手指画出弯弯的小溪。",
+      "image": "stream.webp",
+      "audio": "stream.mp3",
+      "gameAudio": "game-stream.mp3"
+    },
+    {
+      "word": "shake",
+      "cn": "摇晃",
+      "color": "#eee6f5",
+      "action": "扭一扭身体，再轻轻摇摇手。",
+      "image": "shake.webp",
+      "audio": "shake.mp3",
+      "gameAudio": "game-shake.mp3"
+    }
+  ],
+  "song": {
+    "title": "Row, Row, Row Your Boat",
+    "start": 49.53,
+    "lines": [
+      [
+        "If you see a crocodile, don't forget to scream.",
+        "如果你看见鳄鱼，别忘了大声尖叫。"
+      ],
+      [
+        "If you see a Lion, don't forget to roar.",
+        "如果你看见狮子，别忘了大声吼叫。"
+      ],
+      [
+        "If you see a little Snake, don't forget to shake.",
+        "如果你看见小蛇，别忘了扭动身体。"
+      ]
+    ],
+    "lineAudio": [
+      "rhyme-1.mp3",
+      "rhyme-2.mp3",
+      "rhyme-3.mp3"
+    ],
+    "note": "卡住时，可以只跟一小段，或者请家长一起说。说错了没关系，准备好了再试一次。",
+    "subtitle": "鳄鱼 · 狮子 · 小蛇",
+    "heading": "分段跟读，再跟唱",
+    "intro": "每句分两小段，听一段、跟一段，再试着连起来说。点「从童谣开始」，跟唱鳄鱼、狮子和小蛇三段。",
+    "action": "听到 scream 就把手放在嘴边；听到 roar 就学狮子吼一声；听到 shake 就轻轻扭动身体。",
+    "segments": [
+      [
+        {
+          "text": "If you see a crocodile,",
+          "audio": "rhyme-1-part-1.mp3"
+        },
+        {
+          "text": "don't forget to scream.",
+          "audio": "rhyme-1-part-2.mp3"
+        }
+      ],
+      [
+        {
+          "text": "If you see a Lion,",
+          "audio": "rhyme-2-part-1.mp3"
+        },
+        {
+          "text": "don't forget to roar.",
+          "audio": "rhyme-2-part-2.mp3"
+        }
+      ],
+      [
+        {
+          "text": "If you see a little Snake,",
+          "audio": "rhyme-3-part-1.mp3"
+        },
+        {
+          "text": "don't forget to shake.",
+          "audio": "rhyme-3-part-2.mp3"
+        }
+      ]
+    ]
+  },
+  "media": {
+    "video": "lesson-k108.mp4",
+    "songVideo": "rhyme-lines.mp4",
+    "poster": "rhyme-poster.jpg",
+    "feedbackAudio": "correct.mp3",
+    "fullCaption": "12.18 完整课堂视频 · 约 1 分 50 秒",
+    "songCaption": "鳄鱼、狮子和小蛇演唱段 · 约 1 分钟"
+  },
+  "source": {
+    "notes": "用户提供 12.18 K108 打卡词汇、三句童谣及 142.MP4。前约 49.5 秒是老师示范，后续为鳄鱼、狮子和小蛇演唱段。",
+    "audio": "取自 12.18 视频老师领读段。对照 12.17 音轨确认领读相同，切点按本次视频整体顺延约 0.027 秒。保留老师原速与分段重复，去除低频并统一音量。听音游戏各词读三遍，间隔 0.6 秒。",
+    "audioCredit": "点卡片听安老师真实读音，再跟着说一遍。",
+    "audioCuts": {
+      "boat.mp3": {
+        "start": 3.807,
+        "end": 4.597
+      },
+      "row.mp3": {
+        "start": 6.037,
+        "end": 7.037
+      },
+      "scream.mp3": {
+        "start": 8.207,
+        "end": 9.247
+      },
+      "roar.mp3": {
+        "start": 10.667,
+        "end": 11.507
+      },
+      "stream.mp3": {
+        "start": 12.617,
+        "end": 13.647
+      },
+      "shake.mp3": {
+        "start": 14.597,
+        "end": 15.617
+      },
+      "rhyme-1.mp3": {
+        "start": 19.607,
+        "end": 30.017
+      },
+      "rhyme-2.mp3": {
+        "start": 30.017,
+        "end": 39.067
+      },
+      "rhyme-3.mp3": {
+        "start": 39.107,
+        "end": 49.517
+      },
+      "rhyme-1-part-1.mp3": {
+        "start": 19.607,
+        "end": 24.767
+      },
+      "rhyme-1-part-2.mp3": {
+        "start": 24.767,
+        "end": 30.017
+      },
+      "rhyme-2-part-1.mp3": {
+        "start": 30.017,
+        "end": 33.757
+      },
+      "rhyme-2-part-2.mp3": {
+        "start": 33.757,
+        "end": 39.067
+      },
+      "rhyme-3-part-1.mp3": {
+        "start": 39.107,
+        "end": 44.147
+      },
+      "rhyme-3-part-2.mp3": {
+        "start": 44.147,
+        "end": 49.517
+      }
+    },
+    "illustration": "沿用 12.17 同词汇的六张原创插画。",
+    "videoProtection": "发布版烧录课程编号、日期及仅供课程复习水印。"
+  },
+  "type": "words",
+  "cover": "boat.webp",
+  "reviewLesson": "2026-12-15-k108",
+  "teacherNote": "先听老师读，再开口。卡住时，跟家长一起说一小段，想好了再试完整一句。"
+}
