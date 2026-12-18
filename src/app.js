@@ -209,6 +209,38 @@ const video=$('#lesson-video');video.src=lesson.media.video;
 // A convenience deterrent only; public static media is not access-controlled.
 video.addEventListener('contextmenu',event=>event.preventDefault());
 video.addEventListener('dragstart',event=>event.preventDefault());
+const speedSelect=$('#video-speed');
+const videoStatus=$('#video-status');
+const retryVideo=$('#retry-video');
+let loadingTimer=null;
+function applyVideoSpeed(){
+  const speed=Number(speedSelect.value);
+  video.defaultPlaybackRate=speed;
+  video.playbackRate=speed;
+  if('preservesPitch' in video)video.preservesPitch=true;
+  if('webkitPreservesPitch' in video)video.webkitPreservesPitch=true;
+}
+function videoReady(){
+  clearTimeout(loadingTimer);loadingTimer=null;
+  videoStatus.textContent='';retryVideo.hidden=true;videoStatus.parentElement.hidden=true;
+}
+function videoLoading(){
+  clearTimeout(loadingTimer);
+  videoStatus.parentElement.hidden=false;videoStatus.textContent='正在加载视频，请稍等…';retryVideo.hidden=true;
+  loadingTimer=setTimeout(()=>{if(video.readyState<3){videoStatus.textContent='加载较慢，可以点“重新加载视频”再试。';retryVideo.hidden=false;}},7000);
+}
+function startVideo(){
+  videoLoading();
+  try{video.play().catch(error=>{if(error.name==='AbortError')return;videoStatus.textContent='暂时无法自动播放，请点视频中的播放按钮，或重新加载。';retryVideo.hidden=false;});}
+  catch{videoStatus.textContent='暂时无法播放，请重新加载视频。';retryVideo.hidden=false;}
+}
+speedSelect.addEventListener('change',applyVideoSpeed);
+video.addEventListener('loadedmetadata',applyVideoSpeed);
+video.addEventListener('playing',videoReady);
+video.addEventListener('waiting',videoLoading);
+video.addEventListener('error',()=>{clearTimeout(loadingTimer);videoStatus.parentElement.hidden=false;videoStatus.textContent='视频加载失败，请重新加载视频。';retryVideo.hidden=false;});
+retryVideo.onclick=()=>{video.load();applyVideoSpeed();startVideo();};
+applyVideoSpeed();
 if(lesson.song){
   const song=lesson.song;
   $('#lyrics-lines').innerHTML=song.lines.map(([en,cn],index)=>{
@@ -229,10 +261,21 @@ if(lesson.song){
     button.onclick=()=>playClip(audio,'音频暂时没有播放，请再点一次。');
   });
   $('#teacher-note').textContent=lesson.song.note;
-  function playFrom(songOnly){stopSound();const src=songOnly?lesson.media.songVideo:lesson.media.video;if(video.getAttribute('src')!==src)video.src=src;video.currentTime=0;video.setAttribute('aria-label',songOnly?'童谣片段':`${lesson.code} 课堂原视频`);$('.video-caption').textContent=songOnly?lesson.media.songCaption:lesson.media.fullCaption;video.play().catch(()=>toast('请点视频中的播放按钮开始观看。'));}
+  function playFrom(songOnly){
+    stopSound();
+    const src=songOnly?lesson.media.songVideo:lesson.media.video;
+    if(video.getAttribute('src')!==src){video.src=src;video.load();}
+    else if(video.error)video.load();
+    else if(video.readyState>0){try{video.currentTime=0;}catch{video.load();}}
+    video.setAttribute('aria-label',songOnly?'童谣片段':`${lesson.code} 课堂原视频`);
+    $('.video-caption').textContent=songOnly?lesson.media.songCaption:lesson.media.fullCaption;
+    $('#play-song').classList.toggle('active',songOnly);
+    $('#play-full').classList.toggle('active',!songOnly);
+    applyVideoSpeed();startVideo();
+  }
   $('#play-song').onclick=()=>playFrom(true);$('#play-full').onclick=()=>{$('#repeat-song').checked=false;playFrom(false);};video.addEventListener('ended',()=>{if($('#repeat-song').checked)playFrom(true);});
 }
-video.addEventListener('play',stopSound);video.addEventListener('error',()=>toast('视频暂时无法加载，请刷新页面后再试一次。'));
+video.addEventListener('play',stopSound);
 $('#fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else toast('当前浏览器暂不支持全屏，可放大窗口观看。');}catch{toast('当前浏览器暂不支持全屏，可放大窗口观看。');}};
 $('#finish').onclick=()=>{if(!state.complete){state.complete=true;save();updateProgress();if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<30;i++){const confetti=document.createElement('i');confetti.className='confetti';confetti.style.cssText=`left:${Math.random()*100}%;background:${['#e8b85b','#789b6d','#c98c76','#b0a0c1'][i%4]};animation-delay:${Math.random()*.5}s`;document.body.append(confetti);setTimeout(()=>confetti.remove(),3500);}}}toast('小红花已记在这台设备上，今天的尝试值得鼓励！');};
 $('#reset-progress').onclick=()=>{state={heard:[],complete:false};save();updateProgress();$('#finish').classList.remove('completed');$('#finish').innerHTML='我今天练习啦 <span>✿</span>';$('#finish-title').textContent='给今天的自己，一朵小红花';$('#finish-copy').textContent='不用一次全记住。和爸爸妈妈说说，你最喜欢哪位动物朋友？';toast('练习记录已重置，可以重新出发啦。');};
